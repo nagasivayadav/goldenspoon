@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage — Golden Spoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   GOLDEN SPOON — Hotel & Dining
+   Design tokens
+
+   ┌─────────────────────────────────────────────────────┐
+   │  HOW TO CHANGE THE WEBSITE COLORS                    │
+   │  Just edit the 6 lines below (hex codes like         │
+   │  #5c1220). The WHOLE site updates automatically,      │
+   │  because every page uses these same names instead    │
+   │  of writing colors directly.                         │
+   │                                                       │
+   │  --forest  = main dark color (header, buttons)       │
+   │  --gold    = accent color (highlights, prices)       │
+   │  --sage    = secondary color (small labels)           │
+   │  --fog     = light background (alternate sections)   │
+   │  --paper   = page background (main white-ish area)   │
+   │                                                       │
+   │  Tip: pick colors at https://coolors.co or            │
+   │  https://color.adobe.com, then paste the hex code     │
+   │  (the thing that looks like #a1b2c3) in below.        │
+   └─────────────────────────────────────────────────────┘
+   ========================================================= */
+:root{
+  /* ============ EDIT THESE COLORS ============ */
+  --forest:      #5c1220;   /* main dark color — header background, buttons */
+  --gold:        #e2a33d;   /* accent color — highlights, prices, hover states */
+  --sage:        #b2665f;   /* secondary color — small labels, category tags */
+  --fog:         #f7ecd9;   /* light section background (alternates with paper) */
+  --paper:       #fbf3e6;   /* main page background */
+  --forest-ink:  #2a0d12;   /* body text color — keep this dark for readability */
+  /* ============================================= */
+
+  --fog-dim:     #f0dfc2;   /* auto: slightly deeper than --fog, used for cards */
+  --line:        rgba(42,13,18,0.14);   /* auto: thin borders, based on --forest-ink */
+
+  /* type */
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body:    "Work Sans", "Segoe UI", sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 2px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--forest-ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;margin:0;padding:0;}
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:600;
+  line-height:1.08;
+  margin:0 0 .5em;
+  letter-spacing:-0.01em;
+}
+p{margin:0 0 1em;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.container{
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 28px;
+}
+:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+/* =========================== header =========================== */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(247,244,234,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .container{
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--display); font-weight:600; font-size:1.15rem;
+  color:var(--forest);
+}
+.brand svg{width:30px;height:30px;}
+.brand small{
+  display:block; font-family:var(--mono); font-size:.6rem;
+  letter-spacing:.12em; color:var(--sage); font-weight:400;
+}
+.nav-links{display:flex; gap:2.1rem; align-items:center;}
+.nav-links a{
+  font-size:.86rem; letter-spacing:.02em; color:var(--forest-ink);
+  position:relative; padding:6px 0;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:left;
+  transition:transform .25s ease;
+}
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after{transform:scaleX(1);}
+.nav-links a[aria-current="page"]{color:var(--forest); font-weight:600;}
+.nav-cta{
+  background:var(--forest); color:var(--paper) !important;
+  padding:10px 18px; border-radius:var(--radius);
+  font-size:.82rem; letter-spacing:.03em;
+  border:1px solid var(--forest);
+  transition:background .2s ease, color .2s ease;
+}
+.nav-cta:hover{background:var(--gold); border-color:var(--gold); color:var(--forest-ink) !important;}
+.nav-toggle{display:none;}
+
+/* =========================== ridge divider (signature) =========================== */
+.ridge{
+  width:100%; height:64px; display:block;
+  color:var(--forest);
+}
+.ridge.flip{transform:scaleY(-1);}
+.ridge-paper{color:var(--paper);}
+.ridge-fog{color:var(--fog);}
+
+/* =========================== hero =========================== */
+.hero{
+  position:relative;
+  background:linear-gradient(180deg, #7a1d30 0%, var(--forest) 60%, #3a0a12 100%);
+  color:var(--fog);
+  overflow:hidden;
+  padding-top:70px;
+}
+.hero-inner{
+  position:relative; z-index:2;
+  padding:96px 0 40px;
+  display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+}
+.hero-inner > *{min-width:0;}
+.hero h1{
+  font-size:clamp(2.6rem, 5vw, 4.1rem);
+  color:var(--paper);
+}
+.hero h1 em{color:var(--gold); font-style:normal;}
+.hero p.lede{
+  max-width:46ch; font-size:1.08rem; color:#d8dfd6;
+}
+.hero-actions{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 24px; border-radius:var(--radius);
+  font-size:.86rem; letter-spacing:.03em; font-weight:600;
+  border:1px solid transparent; cursor:pointer;
+  transition:transform .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn-gold{background:var(--gold); color:var(--forest-ink);}
+.btn-gold:hover{background:#ecb85c;}
+.btn-outline{border-color:rgba(238,233,220,0.5); color:var(--fog);}
+.btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+.btn-forest{background:var(--forest); color:var(--paper); border-color:var(--forest);}
+.btn-forest:hover{background:#7a1c2d;}
+.btn-ghost{background:transparent; border-color:var(--line); color:var(--forest);}
+.btn-ghost:hover{border-color:var(--forest);}
+.btn-danger{background:transparent; border-color:#95493c; color:#95493c;}
+.btn-danger:hover{background:#95493c; color:var(--paper);}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none;}
+
+.hero-stats{
+  display:flex; gap:28px; margin-top:44px; flex-wrap:wrap;
+}
+.hero-stats div{border-left:1px solid rgba(238,233,220,0.25); padding-left:14px;}
+.hero-stats b{display:block; font-family:var(--display); font-size:1.6rem; color:var(--gold);}
+.hero-stats span{font-size:.76rem; color:#c7cfc2; letter-spacing:.03em;}
+
+.hero-art{position:relative; min-width:0; max-width:440px; margin:0 auto;}
+.hero-art svg{width:100%; height:auto; max-height:400px; display:block;}
+
+/* layered mountain SVG lives inline per page */
+
+/* =========================== sections =========================== */
+section{padding:84px 0;}
+.section-fog{background:var(--fog);}
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:24px; margin-bottom:44px; flex-wrap:wrap;
+}
+.section-head h2{font-size:clamp(1.9rem,3vw,2.6rem); max-width:20ch;}
+.section-head p{max-width:42ch; color:#3d493f; margin:0;}
+
+/* =========================== cards / grid =========================== */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+.grid-3 > *, .grid-2 > *{min-width:0;}
+
+.feature{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:30px 26px;
+}
+.feature .num{font-family:var(--mono); color:var(--gold); font-size:.78rem; letter-spacing:.1em;}
+.feature h3{font-size:1.2rem; margin-top:10px;}
+.feature p{color:#4a564c; font-size:.94rem; margin-bottom:0;}
+
+/* item card */
+.item-card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column;
+  transition:box-shadow .2s ease, transform .2s ease;
+}
+.item-card:hover{box-shadow:0 14px 30px -18px rgba(16,29,23,0.35); transform:translateY(-3px);}
+.item-thumb{
+  height:170px; display:flex; align-items:center; justify-content:center;
+  background:var(--forest);
+}
+.item-thumb svg{width:80%; height:80%;}
+.item-body{padding:22px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.item-cat{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sage);}
+.item-body h3{font-size:1.18rem; margin-bottom:0;}
+.item-body p{color:#4a564c; font-size:.9rem; margin-bottom:0; flex:1;}
+.item-foot{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:6px; padding-top:14px; border-top:1px dashed var(--line);
+}
+.price{font-family:var(--mono); font-weight:600; color:var(--forest);}
+.price small{font-weight:400; color:#7a8579; font-size:.72rem;}
+
+/* filter tabs */
+.filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:34px;}
+.chip{
+  padding:9px 16px; border:1px solid var(--line); border-radius:20px;
+  font-size:.82rem; background:var(--paper); cursor:pointer; color:#3d493f;
+}
+.chip[aria-pressed="true"]{background:var(--forest); color:var(--paper); border-color:var(--forest);}
+
+/* =========================== forms =========================== */
+.panel{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:34px;
+}
+.field{margin-bottom:18px;}
+.field label{
+  display:block; font-size:.78rem; letter-spacing:.04em; margin-bottom:6px;
+  color:#3d493f; font-weight:600;
+}
+.field input, .field select, .field textarea{
+  width:100%; padding:12px 14px; border:1px solid var(--line);
+  border-radius:var(--radius); background:#fff; font-family:var(--body);
+  font-size:.94rem; color:var(--forest-ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--gold);
+}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.hint{font-size:.76rem; color:#7a8579;}
+
+/* booking summary list */
+.summary-list{border-top:1px solid var(--line);}
+.summary-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 0; border-bottom:1px solid var(--line); gap:10px;
+}
+.summary-row .meta{font-size:.85rem;}
+.summary-row .meta b{display:block; font-family:var(--display); font-size:1.02rem;}
+.summary-row .meta span{color:#7a8579; font-size:.78rem;}
+.summary-total{
+  display:flex; justify-content:space-between; padding-top:16px; font-family:var(--mono);
+  font-weight:600; font-size:1.05rem;
+}
+.remove-btn{
+  border:none; background:none; color:#95493c; cursor:pointer; font-size:.76rem;
+  font-family:var(--mono); text-decoration:underline;
+}
+.empty-state{
+  text-align:center; padding:48px 20px; color:#7a8579;
+  border:1px dashed var(--line); border-radius:var(--radius);
+}
+
+/* =========================== table (admin) =========================== */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);}
+table{width:100%; border-collapse:collapse; font-size:.88rem;}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em;
+  text-transform:uppercase; color:#7a8579; padding:14px 16px; border-bottom:1px solid var(--line);
+  background:var(--fog);
+}
+tbody td{padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+.tag{
+  display:inline-block; padding:4px 10px; border-radius:20px; font-size:.72rem;
+  font-family:var(--mono); letter-spacing:.03em;
+}
+.tag-pending{background:#f1e3c6; color:#8a6a1f;}
+.tag-confirmed{background:#dcebe0; color:#2b5f3e;}
+.tag-cancelled{background:#f2dcd8; color:#95493c;}
+select.status-select{
+  padding:7px 10px; border:1px solid var(--line); border-radius:var(--radius); font-size:.8rem;
+}
+.admin-tabs{display:flex; gap:8px; margin-bottom:28px; border-bottom:1px solid var(--line);}
+.admin-tab{
+  padding:12px 4px; margin-right:22px; font-size:.9rem; color:#7a8579; cursor:pointer;
+  border-bottom:2px solid transparent; background:none; border-top:none; border-left:none; border-right:none;
+  font-family:var(--body);
+}
+.admin-tab[aria-selected="true"]{color:var(--forest); font-weight:600; border-bottom-color:var(--gold);}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+.admin-toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:12px; flex-wrap:wrap;}
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:36px;}
+.stat-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+.stat-card b{display:block; font-family:var(--display); font-size:2rem; color:var(--forest);}
+.stat-card span{font-size:.76rem; color:#7a8579; letter-spacing:.03em;}
+
+/* modal */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(16,29,23,0.55); display:none;
+  align-items:center; justify-content:center; z-index:100; padding:20px;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--paper); border-radius:var(--radius); width:100%; max-width:460px;
+  padding:30px; max-height:88vh; overflow-y:auto;
+}
+.modal h3{margin-bottom:20px;}
+.modal-close{float:right; background:none; border:none; font-size:1.2rem; cursor:pointer; color:#7a8579;}
+
+/* toast */
+.toast{
+  position:fixed; bottom:24px; right:24px; background:var(--forest); color:var(--paper);
+  padding:14px 20px; border-radius:var(--radius); font-size:.88rem; z-index:200;
+  transform:translateY(20px); opacity:0; transition:all .3s ease; pointer-events:none;
+  border-left:3px solid var(--gold);
+}
+.toast.show{transform:translateY(0); opacity:1;}
+
+/* =========================== footer =========================== */
+.site-footer{background:var(--forest); color:#c7cfc2; padding:56px 0 28px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px; margin-bottom:40px;}
+.footer-grid h4{color:var(--paper); font-size:.95rem; margin-bottom:14px;}
+.footer-grid p, .footer-grid a{color:#a9b6ac; font-size:.87rem;}
+.footer-grid ul li{margin-bottom:8px;}
+.footer-grid a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid rgba(238,233,220,0.14); padding-top:22px;
+  display:flex; justify-content:space-between; font-size:.76rem; color:#7f8d7d; flex-wrap:wrap; gap:8px;
+}
+
+/* =========================== misc =========================== */
+.quote{
+  font-family:var(--display); font-size:1.5rem; line-height:1.4; max-width:26ch;
+  color:var(--forest); position:relative; padding-left:22px; border-left:2px solid var(--gold);
+}
+.quote cite{display:block; margin-top:14px; font-family:var(--body); font-size:.8rem; font-style:normal; color:#7a8579;}
+
+/* =========================== animation & transitions =========================== */
+body{
+  opacity:0;
+  transition:opacity .28s ease;
+}
+body.page-visible{opacity:1;}
+body.page-leaving{opacity:0;}
+
+.reveal{
+  opacity:0; transform:translateY(18px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .25s ease, box-shadow .25s ease;
+  will-change:transform;
+}
+.tilt:hover{box-shadow:0 18px 34px -20px rgba(42,13,18,0.45);}
+
+@media (prefers-reduced-motion: reduce){
+  body{opacity:1 !important;}
+  .reveal{opacity:1 !important; transform:none !important;}
+  .tilt{transform:none !important;}
+}
+
+
+@media (max-width:920px){
+  .hero-inner{grid-template-columns:1fr; text-align:left;}
+  .grid-3{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:680px){
+  .nav-links{
+    position:fixed; top:76px; left:0; right:0; bottom:0; background:var(--paper);
+    flex-direction:column; align-items:flex-start; padding:30px 28px; gap:1.6rem;
+    transform:translateX(100%); transition:transform .25s ease; overflow-y:auto;
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-toggle{
+    display:block; background:none; border:1px solid var(--line); border-radius:var(--radius);
+    padding:8px 10px; font-size:1rem; cursor:pointer;
+  }
+  .grid-3, .grid-2{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .hero-actions .btn{width:100%; justify-content:center;}
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M2 30 L14 12 L20 22 L26 10 L38 30 Z" fill="#5c1220"/><circle cx="30" cy="9" r="3.4" fill="#e2a33d"/></svg>
+      <span>Golden Spoon<small>HOTEL &amp; DINING · MADANAPALLI</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="items.html">Menu</a>
+      <a href="booking.html">Order <span data-cart-badge style="display:none; background:var(--gold); color:var(--forest-ink); border-radius:20px; padding:1px 8px; font-size:.72rem; margin-left:4px;"></span></a>
+      <a href="admin.html" aria-current="page">Manage</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding-top:56px; padding-bottom:0;">
+  <div class="container">
+    <p class="eyebrow">Staff area</p>
+    <h1 style="font-size:clamp(2rem,4vw,2.9rem);">Manage Golden Spoon</h1>
+    <p class="lede">Review incoming orders, and keep the menu and stock up to date — changes show up for guests immediately.</p>
+  </div>
+</section>
+
+<section style="padding-top:36px;">
+  <div class="container">
+
+    <div class="stat-row" id="statRow"></div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab" aria-selected="true" data-tab="orders">Orders</button>
+      <button class="admin-tab" aria-selected="false" data-tab="items">Menu Items</button>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="admin-panel active" id="panel-orders">
+      <div class="admin-toolbar">
+        <p class="hint" style="margin:0;">Newest orders appear first. Mark each Confirmed or Rejected once you've checked availability.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Reference</th><th>Guest</th><th>Visit</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+      <div id="ordersEmpty" class="empty-state" style="display:none; margin-top:20px;">No orders yet. They'll show up here the moment a guest submits one on the Order page.</div>
+    </div>
+
+    <!-- ITEMS -->
+    <div class="admin-panel" id="panel-items">
+      <div class="admin-toolbar">
+        <p class="hint" style="margin:0;">These are exactly what guests see on the Menu page. Toggle "Sold out" to hide ordering for an item without deleting it.</p>
+        <button class="btn btn-forest" id="addItemBtn">+ Add item</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="modal-backdrop" id="itemModal">
+  <div class="modal">
+    <button class="modal-close" id="closeItemModal" aria-label="Close">✕</button>
+    <h3 id="itemModalTitle">Add item</h3>
+    <form id="itemForm">
+      <input type="hidden" id="itemId">
+      <div class="field">
+        <label for="itemName">Name</label>
+        <input id="itemName" required placeholder="e.g. Pesarattu">
+      </div>
+      <div class="field">
+        <label for="itemCategory">Category</label>
+        <select id="itemCategory" required>
+          <option value="Meals">Meals</option>
+          <option value="Chicken">Chicken</option>
+          <option value="Mutton">Mutton</option>
+          <option value="Seafood">Seafood</option>
+          <option value="Egg">Egg</option>
+          <option value="Fast Food">Fast Food</option>
+          <option value="Soups">Soups</option>
+          <option value="Beverages">Beverages</option>
+          <option value="Desserts">Desserts</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="itemPrice">Price (₹)</label>
+          <input id="itemPrice" type="number" min="0" required placeholder="90">
+        </div>
+        <div class="field">
+          <label for="itemUnit">Unit</label>
+          <input id="itemUnit" required placeholder="/ plate, / cup, / piece">
+        </div>
+      </div>
+      <div class="field">
+        <label for="itemDesc">Description</label>
+        <textarea id="itemDesc" rows="3" required placeholder="One or two sentences a guest would read"></textarea>
+      </div>
+      <div class="field">
+        <label for="itemImage">Photo (optional)</label>
+        <input id="itemImage" placeholder="images/chicken-biryani.jpg — leave blank to use an icon">
+        <p class="hint" style="margin-top:6px;">Put your photo file in an "images" folder next to this page, then type its filename here.</p>
+      </div>
+      <div class="field" style="display:flex; align-items:center; gap:10px;">
+        <input type="checkbox" id="itemAvailable" style="width:auto;" checked>
+        <label for="itemAvailable" style="margin:0;">Available today</label>
+      </div>
+      <button class="btn btn-gold" type="submit" style="width:100%; justify-content:center;">Save item</button>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Golden Spoon. Demo site — data is stored in your browser only, per device.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   GOLDEN SPOON — shared app logic
+   Menu data lives in localStorage so the Manage page works
+   with no backend. Swap Store functions for real API calls
+   when you add one.
+   ========================================================= */
+
+const Store = (() => {
+  const KEYS = { items: "gs_items_v1", cart: "gs_cart_v1", orders: "gs_orders_v1" };
+
+  const DEFAULT_ITEMS = [
+    { id: "ml-chicken",  category: "Meals",     name: "Chicken Curry Meal",       desc: "Home-style chicken curry, rice, rasam and a side curry.", price: 260, unit: "/ plate", available: true },
+    { id: "ml-veg",      category: "Meals",     name: "Veg Thali",                desc: "Unlimited thali — two curries, dal, curd, papad and rice.", price: 190, unit: "/ plate", available: true },
+    { id: "ml-mutton",   category: "Meals",     name: "Mutton Curry Meal",        desc: "Slow-cooked mutton curry served with rice and pickle.", price: 340, unit: "/ plate", available: true },
+    { id: "bv-coffee",   category: "Beverages", name: "Filter Coffee",            desc: "Ground and brewed fresh through the day.", price: 40, unit: "/ cup", available: true },
+    { id: "bv-majjiga",  category: "Beverages", name: "Spiced Majjiga",           desc: "Chilled buttermilk tempered with curry leaf and green chilli.", price: 35, unit: "/ glass", available: true },
+    { id: "bv-limesoda", category: "Beverages", name: "Fresh Lime Soda",          desc: "Sweet, salted, or mixed — made to order at the counter.", price: 50, unit: "/ glass", available: true },
+    { id: "ds-bobbatlu", category: "Desserts",  name: "Bobbatlu",                 desc: "Sweet lentil-stuffed flatbread, served warm with ghee.", price: 60, unit: "/ piece", available: true },
+    { id: "ds-payasam",  category: "Desserts",  name: "Semiya Payasam",           desc: "Vermicelli simmered in milk with cashew and cardamom.", price: 55, unit: "/ bowl", available: true },
+    { id: "ds-kova",     category: "Desserts",  name: "Kova Sweet",               desc: "Milk-solid sweet from the local dairy.", price: 45, unit: "/ piece", available: true },
+
+    /* Chicken */
+    { id: "ch-biryani",    category: "Chicken", name: "Chicken Biryani",     desc: "Layered basmati rice cooked with spiced chicken.", price: 200, unit: "/ plate" , available: true },
+    { id: "ch-friedrice",  category: "Chicken", name: "Chicken Fried Rice",  desc: "Wok-tossed rice with chicken and vegetables.", price: 140, unit: "/ plate" , available: true },
+    { id: "ch-noodles",    category: "Chicken", name: "Chicken Noodles",     desc: "Stir-fried noodles with chicken and spring onion.", price: 140, unit: "/ plate" , available: true },
+    { id: "ch-65",         category: "Chicken", name: "Chicken 65",          desc: "Deep-fried spiced chicken bites, a South Indian classic.", price: 170, unit: "/ plate" , available: true },
+    { id: "ch-tikka",      category: "Chicken", name: "Chicken Tikka",       desc: "Char-grilled marinated chicken chunks.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-tandoori",   category: "Chicken", name: "Chicken Tandoori",    desc: "Clay-oven roasted chicken with tandoori spice.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-kebab",      category: "Chicken", name: "Chicken Kebab",       desc: "Skewered minced chicken, grilled and smoky.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-curry",      category: "Chicken", name: "Chicken Curry",       desc: "Home-style chicken curry in a spiced onion-tomato base.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-masala",     category: "Chicken", name: "Chicken Masala",      desc: "Rich, thick masala gravy with tender chicken.", price: 200, unit: "/ plate" , available: true },
+    { id: "ch-butter",     category: "Chicken", name: "Butter Chicken",      desc: "Creamy tomato-butter gravy with grilled chicken.", price: 220, unit: "/ plate" , available: true },
+    { id: "ch-chilli",     category: "Chicken", name: "Chilli Chicken",      desc: "Indo-Chinese style chicken tossed in chilli-soy sauce.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-manchurian", category: "Chicken", name: "Chicken Manchurian",  desc: "Fried chicken tossed in a tangy Manchurian sauce.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-lollipop",   category: "Chicken", name: "Chicken Lollipop",    desc: "Frenched chicken wings, deep-fried and spiced.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-wings",      category: "Chicken", name: "Chicken Wings",       desc: "Crispy fried wings tossed in house spice.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-555",        category: "Chicken", name: "Chicken 555",         desc: "Extra spicy deep-fried chicken, a fiery favorite.", price: 200, unit: "/ plate" , available: true },
+    { id: "ch-chettinad",  category: "Chicken", name: "Chicken Chettinad",   desc: "Fiery Chettinad-style chicken with roasted spices.", price: 210, unit: "/ plate" , available: true },
+    { id: "ch-korma",      category: "Chicken", name: "Chicken Korma",       desc: "Mild, creamy chicken curry with cashew gravy.", price: 210, unit: "/ plate" , available: true },
+    { id: "ch-kadai",      category: "Chicken", name: "Kadai Chicken",       desc: "Chicken cooked with capsicum in a kadai masala.", price: 210, unit: "/ plate" , available: true },
+    { id: "ch-pepper",     category: "Chicken", name: "Pepper Chicken",      desc: "Dry-roasted chicken tossed in crushed black pepper.", price: 200, unit: "/ plate" , available: true },
+
+    /* Mutton */
+    { id: "mt-biryani", category: "Mutton", name: "Mutton Biryani",    desc: "Slow-cooked basmati rice layered with tender mutton.", price: 260, unit: "/ plate" , available: true },
+    { id: "mt-curry",   category: "Mutton", name: "Mutton Curry",      desc: "Traditional mutton curry simmered until tender.", price: 250, unit: "/ plate" , available: true },
+    { id: "mt-masala",  category: "Mutton", name: "Mutton Masala",     desc: "Thick, spiced mutton masala gravy.", price: 260, unit: "/ plate" , available: true },
+    { id: "mt-kebab",   category: "Mutton", name: "Mutton Kebab",      desc: "Skewered spiced minced mutton, char-grilled.", price: 240, unit: "/ plate" , available: true },
+    { id: "mt-chops",   category: "Mutton", name: "Mutton Chops",      desc: "Grilled mutton chops marinated in house spice.", price: 260, unit: "/ plate" , available: true },
+    { id: "mt-roganjosh",category:"Mutton", name: "Mutton Rogan Josh", desc: "Kashmiri-style mutton curry with a deep red gravy.", price: 270, unit: "/ plate" , available: true },
+    { id: "mt-paya",     category: "Mutton", name: "Mutton Paya",      desc: "Slow-cooked mutton trotters in a spiced broth.", price: 220, unit: "/ plate" , available: true },
+    { id: "mt-keema",    category: "Mutton", name: "Keema Curry",      desc: "Minced mutton cooked in a spiced onion-tomato base.", price: 230, unit: "/ plate" , available: true },
+    { id: "mt-brainfry", category: "Mutton", name: "Brain Fry",        desc: "Pan-fried mutton brain masala, a regional specialty.", price: 220, unit: "/ plate" , available: true },
+
+    /* Seafood */
+    { id: "sf-fishfry",   category: "Seafood", name: "Fish Fry",        desc: "Crisp shallow-fried fish marinated in spices.", price: 180, unit: "/ plate" , available: true },
+    { id: "sf-fishcurry", category: "Seafood", name: "Fish Curry",      desc: "Tangy fish curry cooked in a tamarind-spiced gravy.", price: 190, unit: "/ plate" , available: true },
+    { id: "sf-fishtikka", category: "Seafood", name: "Fish Tikka",      desc: "Char-grilled marinated fish chunks.", price: 200, unit: "/ plate" , available: true },
+    { id: "sf-fishbiryani",category:"Seafood", name: "Fish Biryani",    desc: "Fragrant rice layered with spiced fish.", price: 220, unit: "/ plate" , available: true },
+    { id: "sf-prawnfry",  category: "Seafood", name: "Prawn Fry",       desc: "Pan-fried prawns tossed in a dry spice masala.", price: 220, unit: "/ plate" , available: true },
+    { id: "sf-prawncurry",category: "Seafood", name: "Prawn Curry",     desc: "Prawns simmered in a coconut-spiced curry.", price: 230, unit: "/ plate" , available: true },
+    { id: "sf-prawnbiryani",category:"Seafood", name: "Prawn Biryani",  desc: "Basmati rice layered with spiced prawns.", price: 250, unit: "/ plate" , available: true },
+
+    /* Egg */
+    { id: "eg-biryani",   category: "Egg", name: "Egg Biryani",     desc: "Fragrant rice layered with spiced boiled eggs.", price: 110, unit: "/ plate" , available: true },
+    { id: "eg-curry",     category: "Egg", name: "Egg Curry",       desc: "Boiled eggs simmered in a spiced onion-tomato gravy.", price: 80, unit: "/ plate" , available: true },
+    { id: "eg-friedrice", category: "Egg", name: "Egg Fried Rice",  desc: "Wok-tossed rice with scrambled egg and vegetables.", price: 90, unit: "/ plate" , available: true },
+
+    /* Fast Food */
+    { id: "ff-shawarma",  category: "Fast Food", name: "Chicken Shawarma",  desc: "Rolled flatbread with spiced chicken and sauces.", price: 100, unit: "/ piece" , available: true },
+    { id: "ff-burger",    category: "Fast Food", name: "Chicken Burger",    desc: "Grilled chicken patty burger with fresh salad.", price: 90, unit: "/ piece" , available: true },
+    { id: "ff-roll",      category: "Fast Food", name: "Chicken Roll",      desc: "Spiced chicken wrapped in a soft paratha roll.", price: 70, unit: "/ piece" , available: true },
+    { id: "ff-sandwich",  category: "Fast Food", name: "Chicken Sandwich",  desc: "Grilled sandwich stuffed with spiced chicken.", price: 80, unit: "/ piece" , available: true },
+    { id: "ff-pizza",     category: "Fast Food", name: "Chicken Pizza",     desc: "Wood-fired pizza topped with spiced chicken.", price: 150, unit: "/ piece" , available: true },
+
+    /* Soups */
+    { id: "sp-chicken", category: "Soups", name: "Chicken Soup", desc: "Warm, light chicken broth soup.", price: 70, unit: "/ bowl" , available: true },
+    { id: "sp-mutton",  category: "Soups", name: "Mutton Soup",  desc: "Slow-simmered mutton bone broth soup.", price: 90, unit: "/ bowl" }
+  ];
+
+  function ensureSeed() {
+    if (!localStorage.getItem(KEYS.items)) {
+      localStorage.setItem(KEYS.items, JSON.stringify(DEFAULT_ITEMS));
+    }
+  }
+
+  function getItems() { return JSON.parse(localStorage.getItem(KEYS.items) || "[]"); }
+  function saveItems(items) { localStorage.setItem(KEYS.items, JSON.stringify(items)); }
+
+  function getCart() { return JSON.parse(localStorage.getItem(KEYS.cart) || "[]"); }
+  function saveCart(cart) { localStorage.setItem(KEYS.cart, JSON.stringify(cart)); }
+  function addToCart(itemId) {
+    const cart = getCart();
+    const line = cart.find(c => c.itemId === itemId);
+    if (line) line.qty += 1;
+    else cart.push({ itemId, qty: 1 });
+    saveCart(cart);
+    return cart;
+  }
+  function cartCount() { return getCart().reduce((n, c) => n + c.qty, 0); }
+
+  function getOrders() { return JSON.parse(localStorage.getItem(KEYS.orders) || "[]"); }
+  function saveOrders(list) { localStorage.setItem(KEYS.orders, JSON.stringify(list)); }
+
+  return { ensureSeed, getItems, saveItems, getCart, saveCart, addToCart, cartCount, getOrders, saveOrders };
+})();
+
+/* ---------------------------------------------------------
+   Header: mobile nav toggle
+   --------------------------------------------------------- */
+function initHeader() {
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+    links.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => {
+        links.classList.remove("open");
+        toggle.textContent = "Menu";
+      })
+    );
+  }
+  const badge = document.querySelector("[data-cart-badge]");
+  if (badge) {
+    const n = Store.cartCount();
+    badge.textContent = n;
+    badge.style.display = n > 0 ? "inline-flex" : "none";
+  }
+}
+
+/* ---------------------------------------------------------
+   WhatsApp order notification
+   Change HOTEL_WHATSAPP_NUMBER to your real number in
+   international format, no +, no spaces (e.g. "919000000000").
+   --------------------------------------------------------- */
+const HOTEL_WHATSAPP_NUMBER = "919000000000";
+
+function buildWhatsAppLink(order) {
+  const lines = [
+    `New order — ${order.id}`,
+    `Name: ${order.guestName}`,
+    `Phone: ${order.phone}`,
+    `Type: ${order.orderType}`,
+    `Date/Time: ${order.visitDate} ${order.visitTime}`,
+    order.partySize ? `Party size: ${order.partySize}` : null,
+    "",
+    "Items:",
+    ...order.items.map(i => `- ${i.name} x${i.qty} (${formatINR(i.price * i.qty)})`),
+    "",
+    `Total: ${formatINR(order.total)}`,
+    order.notes ? `Notes: ${order.notes}` : null
+  ].filter(Boolean).join("\n");
+  return `https://wa.me/${HOTEL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
+}
+
+/* ---------------------------------------------------------
+   Toast helper
+   --------------------------------------------------------- */
+let toastTimer = null;
+function showToast(message) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function formatINR(n) {
+  return "₹" + Number(n).toLocaleString("en-IN");
+}
+
+/* ---------------------------------------------------------
+   Page transitions: fade out before navigating internally,
+   fade in on load, so page changes feel intentional instead
+   of an abrupt jump.
+   --------------------------------------------------------- */
+function initPageTransitions() {
+  requestAnimationFrame(() => document.body.classList.add("page-visible"));
+
+  document.querySelectorAll('a[href$=".html"]').forEach(a => {
+    if (a.target === "_blank") return;
+    a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("http") || href.startsWith("#")) return;
+      e.preventDefault();
+      document.body.classList.remove("page-visible");
+      document.body.classList.add("page-leaving");
+      setTimeout(() => { window.location.href = href; }, 220);
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   Subtle 3D tilt on cards, following the cursor.
+   --------------------------------------------------------- */
+function initTilt() {
+  const els = document.querySelectorAll(".feature, .item-card, .stat-card");
+  els.forEach(el => {
+    if (el.dataset.tiltReady) return;
+    el.dataset.tiltReady = "1";
+    el.classList.add("tilt");
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(700px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-3px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+}
+
+/* ---------------------------------------------------------
+   Fade sections in as they scroll into view.
+   --------------------------------------------------------- */
+function initScrollReveal() {
+  const targets = document.querySelectorAll(
+    ".feature, .item-card, .panel, .stat-card, .quote, .section-head"
+  );
+  const io = window.__srIO || (window.__srIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 }));
+  targets.forEach(el => {
+    if (el.dataset.revealReady) return;
+    el.dataset.revealReady = "1";
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+
+  /* Safety net: never leave content permanently invisible */
+  clearTimeout(window.__srFallback);
+  window.__srFallback = setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.in-view)").forEach(el => el.classList.add("in-view"));
+  }, 1200);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  Store.ensureSeed();
+  initHeader();
+  initPageTransitions();
+  initScrollReveal();
+  initTilt();
+});
+
+</script>
+<script>
+  /* ---------------- tabs ---------------- */
+  document.querySelectorAll(".admin-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".admin-tab").forEach(t => t.setAttribute("aria-selected", "false"));
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+      tab.setAttribute("aria-selected", "true");
+      document.getElementById("panel-" + tab.dataset.tab).classList.add("active");
+    });
+  });
+
+  /* ---------------- stats ---------------- */
+  function renderStats() {
+    const orders = Store.getOrders();
+    const items = Store.getItems();
+    const pending = orders.filter(o => o.status === "Pending").length;
+    const soldOut = items.filter(i => i.available === false).length;
+    const revenue = orders.filter(o => o.status !== "Rejected").reduce((s, o) => s + o.total, 0);
+    document.getElementById("statRow").innerHTML = `
+      <div class="stat-card"><b>${orders.length}</b><span>Total orders</span></div>
+      <div class="stat-card"><b>${pending}</b><span>Awaiting your review</span></div>
+      <div class="stat-card"><b>${soldOut}</b><span>Items sold out today</span></div>
+      <div class="stat-card"><b>${formatINR(revenue)}</b><span>Value in pipeline</span></div>
+    `;
+    initTilt();
+  }
+
+  /* ---------------- orders table ---------------- */
+  function statusTag(status) {
+    const cls = status === "Confirmed" ? "tag-confirmed" : status === "Rejected" ? "tag-cancelled" : "tag-pending";
+    return `<span class="tag ${cls}">${status}</span>`;
+  }
+
+  function renderOrders() {
+    const orders = Store.getOrders();
+    const body = document.getElementById("ordersBody");
+    document.getElementById("ordersEmpty").style.display = orders.length ? "none" : "block";
+
+    body.innerHTML = orders.map(o => `
+      <tr>
+        <td><strong>${o.id}</strong></td>
+        <td>${o.guestName}<br><span class="hint">${o.phone}</span></td>
+        <td>${o.orderType || "—"}<br><span class="hint">${o.visitDate || "—"} ${o.visitTime || ""}${o.partySize ? " · " + o.partySize + " guest(s)" : ""}</span></td>
+        <td>${o.items.map(i => `${i.name} ×${i.qty}`).join(", ")}</td>
+        <td>${formatINR(o.total)}</td>
+        <td>
+          <select class="status-select" data-status="${o.id}">
+            <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+            <option value="Confirmed" ${o.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+            <option value="Rejected" ${o.status === "Rejected" ? "selected" : ""}>Rejected</option>
+          </select>
+        </td>
+        <td style="white-space:nowrap;">
+          <a href="${buildReplyWhatsAppLink(o)}" target="_blank" class="remove-btn" style="color:var(--forest); text-decoration:none;">Reply on WhatsApp</a>
+          &nbsp;·&nbsp;
+          <button class="remove-btn" data-delete="${o.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+
+    body.querySelectorAll("[data-status]").forEach(sel => {
+      sel.addEventListener("change", () => {
+        const orders = Store.getOrders();
+        const o = orders.find(x => x.id === sel.dataset.status);
+        o.status = sel.value;
+        Store.saveOrders(orders);
+        showToast(`${o.id} marked ${o.status}`);
+        renderOrders();
+        renderStats();
+      });
+    });
+    body.querySelectorAll("[data-delete]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Delete this order? This can't be undone.")) return;
+        Store.saveOrders(Store.getOrders().filter(o => o.id !== btn.dataset.delete));
+        renderOrders();
+        renderStats();
+      });
+    });
+  }
+
+  function buildReplyWhatsAppLink(order) {
+    const msg = `Hi ${order.guestName}, this is Golden Spoon regarding your order ${order.id} (${formatINR(order.total)}). `;
+    return `https://wa.me/91${order.phone.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(msg)}`;
+  }
+
+  /* ---------------- items table ---------------- */
+  function renderItemsTable() {
+    const items = Store.getItems();
+    document.getElementById("itemsBody").innerHTML = items.map(item => `
+      <tr>
+        <td><strong>${item.name}</strong></td>
+        <td>${item.category}</td>
+        <td>${formatINR(item.price)} <span class="hint">${item.unit}</span></td>
+        <td>
+          <button class="tag ${item.available === false ? "tag-cancelled" : "tag-confirmed"}" data-toggle="${item.id}" style="border:none; cursor:pointer;">
+            ${item.available === false ? "Sold out — tap to restore" : "Available — tap to mark sold out"}
+          </button>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="remove-btn" data-edit="${item.id}" style="color:var(--forest);">Edit</button>
+          &nbsp;·&nbsp;
+          <button class="remove-btn" data-del="${item.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+
+    document.getElementById("itemsBody").querySelectorAll("[data-edit]").forEach(btn => {
+      btn.addEventListener("click", () => openItemModal(btn.dataset.edit));
+    });
+    document.getElementById("itemsBody").querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Remove this item from the menu?")) return;
+        Store.saveItems(Store.getItems().filter(i => i.id !== btn.dataset.del));
+        renderItemsTable();
+        renderStats();
+      });
+    });
+    document.getElementById("itemsBody").querySelectorAll("[data-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const items = Store.getItems();
+        const item = items.find(i => i.id === btn.dataset.toggle);
+        item.available = item.available === false ? true : false;
+        Store.saveItems(items);
+        renderItemsTable();
+        renderStats();
+        showToast(`${item.name} marked ${item.available === false ? "sold out" : "available"}`);
+      });
+    });
+  }
+
+  const itemModal = document.getElementById("itemModal");
+  function openItemModal(id) {
+    const form = document.getElementById("itemForm");
+    form.reset();
+    document.getElementById("itemAvailable").checked = true;
+    if (id) {
+      const item = Store.getItems().find(i => i.id === id);
+      document.getElementById("itemModalTitle").textContent = "Edit item";
+      document.getElementById("itemId").value = item.id;
+      document.getElementById("itemName").value = item.name;
+      document.getElementById("itemCategory").value = item.category;
+      document.getElementById("itemPrice").value = item.price;
+      document.getElementById("itemUnit").value = item.unit;
+      document.getElementById("itemDesc").value = item.desc;
+      document.getElementById("itemImage").value = item.image || "";
+      document.getElementById("itemAvailable").checked = item.available !== false;
+    } else {
+      document.getElementById("itemModalTitle").textContent = "Add item";
+      document.getElementById("itemId").value = "";
+    }
+    itemModal.classList.add("open");
+  }
+  document.getElementById("addItemBtn").addEventListener("click", () => openItemModal(null));
+  document.getElementById("closeItemModal").addEventListener("click", () => itemModal.classList.remove("open"));
+
+  document.getElementById("itemForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("itemId").value;
+    const items = Store.getItems();
+    const data = {
+      category: document.getElementById("itemCategory").value,
+      name: document.getElementById("itemName").value.trim(),
+      desc: document.getElementById("itemDesc").value.trim(),
+      price: parseInt(document.getElementById("itemPrice").value, 10),
+      unit: document.getElementById("itemUnit").value.trim(),
+      image: document.getElementById("itemImage").value.trim(),
+      available: document.getElementById("itemAvailable").checked
+    };
+    if (id) {
+      const item = items.find(i => i.id === id);
+      Object.assign(item, data);
+    } else {
+      data.id = data.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+      items.push(data);
+    }
+    Store.saveItems(items);
+    itemModal.classList.remove("open");
+    renderItemsTable();
+    renderStats();
+    showToast("Item saved");
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderStats();
+    renderOrders();
+    renderItemsTable();
+  });
+</script>
+</body>
+</html>

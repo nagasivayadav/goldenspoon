@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — Golden Spoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   GOLDEN SPOON — Hotel & Dining
+   Design tokens
+
+   ┌─────────────────────────────────────────────────────┐
+   │  HOW TO CHANGE THE WEBSITE COLORS                    │
+   │  Just edit the 6 lines below (hex codes like         │
+   │  #5c1220). The WHOLE site updates automatically,      │
+   │  because every page uses these same names instead    │
+   │  of writing colors directly.                         │
+   │                                                       │
+   │  --forest  = main dark color (header, buttons)       │
+   │  --gold    = accent color (highlights, prices)       │
+   │  --sage    = secondary color (small labels)           │
+   │  --fog     = light background (alternate sections)   │
+   │  --paper   = page background (main white-ish area)   │
+   │                                                       │
+   │  Tip: pick colors at https://coolors.co or            │
+   │  https://color.adobe.com, then paste the hex code     │
+   │  (the thing that looks like #a1b2c3) in below.        │
+   └─────────────────────────────────────────────────────┘
+   ========================================================= */
+:root{
+  /* ============ EDIT THESE COLORS ============ */
+  --forest:      #5c1220;   /* main dark color — header background, buttons */
+  --gold:        #e2a33d;   /* accent color — highlights, prices, hover states */
+  --sage:        #b2665f;   /* secondary color — small labels, category tags */
+  --fog:         #f7ecd9;   /* light section background (alternates with paper) */
+  --paper:       #fbf3e6;   /* main page background */
+  --forest-ink:  #2a0d12;   /* body text color — keep this dark for readability */
+  /* ============================================= */
+
+  --fog-dim:     #f0dfc2;   /* auto: slightly deeper than --fog, used for cards */
+  --line:        rgba(42,13,18,0.14);   /* auto: thin borders, based on --forest-ink */
+
+  /* type */
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body:    "Work Sans", "Segoe UI", sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 2px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--forest-ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;margin:0;padding:0;}
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:600;
+  line-height:1.08;
+  margin:0 0 .5em;
+  letter-spacing:-0.01em;
+}
+p{margin:0 0 1em;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.container{
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 28px;
+}
+:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+/* =========================== header =========================== */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(247,244,234,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .container{
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--display); font-weight:600; font-size:1.15rem;
+  color:var(--forest);
+}
+.brand svg{width:30px;height:30px;}
+.brand small{
+  display:block; font-family:var(--mono); font-size:.6rem;
+  letter-spacing:.12em; color:var(--sage); font-weight:400;
+}
+.nav-links{display:flex; gap:2.1rem; align-items:center;}
+.nav-links a{
+  font-size:.86rem; letter-spacing:.02em; color:var(--forest-ink);
+  position:relative; padding:6px 0;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:left;
+  transition:transform .25s ease;
+}
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after{transform:scaleX(1);}
+.nav-links a[aria-current="page"]{color:var(--forest); font-weight:600;}
+.nav-cta{
+  background:var(--forest); color:var(--paper) !important;
+  padding:10px 18px; border-radius:var(--radius);
+  font-size:.82rem; letter-spacing:.03em;
+  border:1px solid var(--forest);
+  transition:background .2s ease, color .2s ease;
+}
+.nav-cta:hover{background:var(--gold); border-color:var(--gold); color:var(--forest-ink) !important;}
+.nav-toggle{display:none;}
+
+/* =========================== ridge divider (signature) =========================== */
+.ridge{
+  width:100%; height:64px; display:block;
+  color:var(--forest);
+}
+.ridge.flip{transform:scaleY(-1);}
+.ridge-paper{color:var(--paper);}
+.ridge-fog{color:var(--fog);}
+
+/* =========================== hero =========================== */
+.hero{
+  position:relative;
+  background:linear-gradient(180deg, #7a1d30 0%, var(--forest) 60%, #3a0a12 100%);
+  color:var(--fog);
+  overflow:hidden;
+  padding-top:70px;
+}
+.hero-inner{
+  position:relative; z-index:2;
+  padding:96px 0 40px;
+  display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+}
+.hero-inner > *{min-width:0;}
+.hero h1{
+  font-size:clamp(2.6rem, 5vw, 4.1rem);
+  color:var(--paper);
+}
+.hero h1 em{color:var(--gold); font-style:normal;}
+.hero p.lede{
+  max-width:46ch; font-size:1.08rem; color:#d8dfd6;
+}
+.hero-actions{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 24px; border-radius:var(--radius);
+  font-size:.86rem; letter-spacing:.03em; font-weight:600;
+  border:1px solid transparent; cursor:pointer;
+  transition:transform .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn-gold{background:var(--gold); color:var(--forest-ink);}
+.btn-gold:hover{background:#ecb85c;}
+.btn-outline{border-color:rgba(238,233,220,0.5); color:var(--fog);}
+.btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+.btn-forest{background:var(--forest); color:var(--paper); border-color:var(--forest);}
+.btn-forest:hover{background:#7a1c2d;}
+.btn-ghost{background:transparent; border-color:var(--line); color:var(--forest);}
+.btn-ghost:hover{border-color:var(--forest);}
+.btn-danger{background:transparent; border-color:#95493c; color:#95493c;}
+.btn-danger:hover{background:#95493c; color:var(--paper);}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none;}
+
+.hero-stats{
+  display:flex; gap:28px; margin-top:44px; flex-wrap:wrap;
+}
+.hero-stats div{border-left:1px solid rgba(238,233,220,0.25); padding-left:14px;}
+.hero-stats b{display:block; font-family:var(--display); font-size:1.6rem; color:var(--gold);}
+.hero-stats span{font-size:.76rem; color:#c7cfc2; letter-spacing:.03em;}
+
+.hero-art{position:relative; min-width:0; max-width:440px; margin:0 auto;}
+.hero-art svg{width:100%; height:auto; max-height:400px; display:block;}
+
+/* layered mountain SVG lives inline per page */
+
+/* =========================== sections =========================== */
+section{padding:84px 0;}
+.section-fog{background:var(--fog);}
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:24px; margin-bottom:44px; flex-wrap:wrap;
+}
+.section-head h2{font-size:clamp(1.9rem,3vw,2.6rem); max-width:20ch;}
+.section-head p{max-width:42ch; color:#3d493f; margin:0;}
+
+/* =========================== cards / grid =========================== */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+.grid-3 > *, .grid-2 > *{min-width:0;}
+
+.feature{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:30px 26px;
+}
+.feature .num{font-family:var(--mono); color:var(--gold); font-size:.78rem; letter-spacing:.1em;}
+.feature h3{font-size:1.2rem; margin-top:10px;}
+.feature p{color:#4a564c; font-size:.94rem; margin-bottom:0;}
+
+/* item card */
+.item-card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column;
+  transition:box-shadow .2s ease, transform .2s ease;
+}
+.item-card:hover{box-shadow:0 14px 30px -18px rgba(16,29,23,0.35); transform:translateY(-3px);}
+.item-thumb{
+  height:170px; display:flex; align-items:center; justify-content:center;
+  background:var(--forest);
+}
+.item-thumb svg{width:100%; height:100%; min-width:100%; min-height:100%;}
+.item-body{padding:22px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.item-cat{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sage);}
+.item-body h3{font-size:1.18rem; margin-bottom:0;}
+.item-body p{color:#4a564c; font-size:.9rem; margin-bottom:0; flex:1;}
+.item-foot{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:6px; padding-top:14px; border-top:1px dashed var(--line);
+}
+.price{font-family:var(--mono); font-weight:600; color:var(--forest);}
+.price small{font-weight:400; color:#7a8579; font-size:.72rem;}
+
+/* filter tabs */
+.filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:34px;}
+.chip{
+  padding:9px 16px; border:1px solid var(--line); border-radius:20px;
+  font-size:.82rem; background:var(--paper); cursor:pointer; color:#3d493f;
+}
+.chip[aria-pressed="true"]{background:var(--forest); color:var(--paper); border-color:var(--forest);}
+
+/* =========================== forms =========================== */
+.panel{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:34px;
+}
+.field{margin-bottom:18px;}
+.field label{
+  display:block; font-size:.78rem; letter-spacing:.04em; margin-bottom:6px;
+  color:#3d493f; font-weight:600;
+}
+.field input, .field select, .field textarea{
+  width:100%; padding:12px 14px; border:1px solid var(--line);
+  border-radius:var(--radius); background:#fff; font-family:var(--body);
+  font-size:.94rem; color:var(--forest-ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--gold);
+}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.hint{font-size:.76rem; color:#7a8579;}
+
+/* booking summary list */
+.summary-list{border-top:1px solid var(--line);}
+.summary-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 0; border-bottom:1px solid var(--line); gap:10px;
+}
+.summary-row .meta{font-size:.85rem;}
+.summary-row .meta b{display:block; font-family:var(--display); font-size:1.02rem;}
+.summary-row .meta span{color:#7a8579; font-size:.78rem;}
+.summary-total{
+  display:flex; justify-content:space-between; padding-top:16px; font-family:var(--mono);
+  font-weight:600; font-size:1.05rem;
+}
+.remove-btn{
+  border:none; background:none; color:#95493c; cursor:pointer; font-size:.76rem;
+  font-family:var(--mono); text-decoration:underline;
+}
+.empty-state{
+  text-align:center; padding:48px 20px; color:#7a8579;
+  border:1px dashed var(--line); border-radius:var(--radius);
+}
+
+/* =========================== table (admin) =========================== */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);}
+table{width:100%; border-collapse:collapse; font-size:.88rem;}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em;
+  text-transform:uppercase; color:#7a8579; padding:14px 16px; border-bottom:1px solid var(--line);
+  background:var(--fog);
+}
+tbody td{padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+.tag{
+  display:inline-block; padding:4px 10px; border-radius:20px; font-size:.72rem;
+  font-family:var(--mono); letter-spacing:.03em;
+}
+.tag-pending{background:#f1e3c6; color:#8a6a1f;}
+.tag-confirmed{background:#dcebe0; color:#2b5f3e;}
+.tag-cancelled{background:#f2dcd8; color:#95493c;}
+select.status-select{
+  padding:7px 10px; border:1px solid var(--line); border-radius:var(--radius); font-size:.8rem;
+}
+.admin-tabs{display:flex; gap:8px; margin-bottom:28px; border-bottom:1px solid var(--line);}
+.admin-tab{
+  padding:12px 4px; margin-right:22px; font-size:.9rem; color:#7a8579; cursor:pointer;
+  border-bottom:2px solid transparent; background:none; border-top:none; border-left:none; border-right:none;
+  font-family:var(--body);
+}
+.admin-tab[aria-selected="true"]{color:var(--forest); font-weight:600; border-bottom-color:var(--gold);}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+.admin-toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:12px; flex-wrap:wrap;}
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:36px;}
+.stat-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+.stat-card b{display:block; font-family:var(--display); font-size:2rem; color:var(--forest);}
+.stat-card span{font-size:.76rem; color:#7a8579; letter-spacing:.03em;}
+
+/* modal */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(16,29,23,0.55); display:none;
+  align-items:center; justify-content:center; z-index:100; padding:20px;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--paper); border-radius:var(--radius); width:100%; max-width:460px;
+  padding:30px; max-height:88vh; overflow-y:auto;
+}
+.modal h3{margin-bottom:20px;}
+.modal-close{float:right; background:none; border:none; font-size:1.2rem; cursor:pointer; color:#7a8579;}
+
+/* toast */
+.toast{
+  position:fixed; bottom:24px; right:24px; background:var(--forest); color:var(--paper);
+  padding:14px 20px; border-radius:var(--radius); font-size:.88rem; z-index:200;
+  transform:translateY(20px); opacity:0; transition:all .3s ease; pointer-events:none;
+  border-left:3px solid var(--gold);
+}
+.toast.show{transform:translateY(0); opacity:1;}
+
+/* =========================== footer =========================== */
+.site-footer{background:var(--forest); color:#c7cfc2; padding:56px 0 28px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px; margin-bottom:40px;}
+.footer-grid h4{color:var(--paper); font-size:.95rem; margin-bottom:14px;}
+.footer-grid p, .footer-grid a{color:#a9b6ac; font-size:.87rem;}
+.footer-grid ul li{margin-bottom:8px;}
+.footer-grid a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid rgba(238,233,220,0.14); padding-top:22px;
+  display:flex; justify-content:space-between; font-size:.76rem; color:#7f8d7d; flex-wrap:wrap; gap:8px;
+}
+
+/* =========================== misc =========================== */
+.quote{
+  font-family:var(--display); font-size:1.5rem; line-height:1.4; max-width:26ch;
+  color:var(--forest); position:relative; padding-left:22px; border-left:2px solid var(--gold);
+}
+.quote cite{display:block; margin-top:14px; font-family:var(--body); font-size:.8rem; font-style:normal; color:#7a8579;}
+
+/* =========================== animation & transitions =========================== */
+body{
+  opacity:0;
+  transition:opacity .28s ease;
+}
+body.page-visible{opacity:1;}
+body.page-leaving{opacity:0;}
+
+.reveal{
+  opacity:0; transform:translateY(18px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .25s ease, box-shadow .25s ease;
+  will-change:transform;
+}
+.tilt:hover{box-shadow:0 18px 34px -20px rgba(42,13,18,0.45);}
+
+@media (prefers-reduced-motion: reduce){
+  body{opacity:1 !important;}
+  .reveal{opacity:1 !important; transform:none !important;}
+  .tilt{transform:none !important;}
+}
+
+
+@media (max-width:920px){
+  .hero-inner{grid-template-columns:1fr; text-align:left;}
+  .grid-3{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:680px){
+  .nav-links{
+    position:fixed; top:76px; left:0; right:0; bottom:0; background:var(--paper);
+    flex-direction:column; align-items:flex-start; padding:30px 28px; gap:1.6rem;
+    transform:translateX(100%); transition:transform .25s ease; overflow-y:auto;
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-toggle{
+    display:block; background:none; border:1px solid var(--line); border-radius:var(--radius);
+    padding:8px 10px; font-size:1rem; cursor:pointer;
+  }
+  .grid-3, .grid-2{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .hero-actions .btn{width:100%; justify-content:center;}
+}
+
+
+.photo-fallback{width:100%;height:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#5d1020;color:#f7ecd9;text-align:center;padding:20px;box-sizing:border-box}.photo-fallback strong{font-family:var(--serif);font-size:1.2rem}.photo-fallback span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M2 30 L14 12 L20 22 L26 10 L38 30 Z" fill="#5c1220"/><circle cx="30" cy="9" r="3.4" fill="#e2a33d"/></svg>
+      <span>Golden Spoon<small>HOTEL &amp; DINING · MADANAPALLI</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="items.html" aria-current="page">Menu</a>
+      <a href="booking.html">Order <span data-cart-badge style="display:none; background:var(--gold); color:var(--forest-ink); border-radius:20px; padding:1px 8px; font-size:.72rem; margin-left:4px;"></span></a>
+      <a href="admin.html">Manage</a>
+      <a class="nav-cta" href="booking.html">Order now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:0;">
+  <div class="container" style="padding-top:56px; padding-bottom:56px;">
+    <p class="eyebrow">Today's menu</p>
+    <h1 style="font-size:clamp(2rem,4vw,2.9rem);">Meals, curries &amp; more</h1>
+    <p class="lede">Everything on our menu, made fresh through the day. Visit us or call ahead.</p>
+  </div>
+  <svg class="ridge ridge-paper" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 40 L100 15 L220 45 L340 10 L460 35 L600 5 L740 38 L860 18 L980 42 L1100 12 L1200 30 L1200 60 L0 60 Z" fill="currentColor"/></svg>
+</section>
+
+<section style="padding-top:52px;">
+  <div class="container">
+    <div class="filter-row" id="filterRow">
+      <button class="chip" aria-pressed="true" data-filter="All">All</button>
+      <button class="chip" aria-pressed="false" data-filter="Meals">Meals</button>
+      <button class="chip" aria-pressed="false" data-filter="Chicken">Chicken</button>
+      <button class="chip" aria-pressed="false" data-filter="Mutton">Mutton</button>
+      <button class="chip" aria-pressed="false" data-filter="Seafood">Seafood</button>
+      <button class="chip" aria-pressed="false" data-filter="Egg">Egg</button>
+      <button class="chip" aria-pressed="false" data-filter="Fast Food">Fast Food</button>
+      <button class="chip" aria-pressed="false" data-filter="Soups">Soups</button>
+      <button class="chip" aria-pressed="false" data-filter="Beverages">Beverages</button>
+      <button class="chip" aria-pressed="false" data-filter="Desserts">Desserts</button>
+    </div>
+    <div class="grid-3" id="itemGrid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Golden Spoon</h4>
+        <p>Madanapalli, Andhra Pradesh<br>Open all week · lunch &amp; dinner</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="items.html">Menu</a></li>
+          <li><a href="booking.html">Order &amp; reserve</a></li>
+          <li><a href="admin.html">Manage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <ul>
+          <li><a href="tel:+919000000000">+91 90000 00000</a></li>
+          <li><a href="mailto:hello@goldenspoon.example">hello@goldenspoon.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Golden Spoon. Demo site — data is stored in your browser only.</span>
+      <span>Built as a front-end prototype.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   GOLDEN SPOON — shared app logic
+   Menu data lives in localStorage so the Manage page works
+   with no backend. Swap Store functions for real API calls
+   when you add one.
+   ========================================================= */
+
+const Store = (() => {
+  const KEYS = { items: "gs_items_v1", cart: "gs_cart_v1", orders: "gs_orders_v1" };
+
+  const DEFAULT_ITEMS = [
+    { id: "ml-chicken",  category: "Meals",     name: "Chicken Curry Meal",       desc: "Home-style chicken curry, rice, rasam and a side curry.", price: 260, unit: "/ plate", available: true },
+    { id: "ml-veg",      category: "Meals",     name: "Veg Thali",                desc: "Unlimited thali — two curries, dal, curd, papad and rice.", price: 190, unit: "/ plate", available: true },
+    { id: "ml-mutton",   category: "Meals",     name: "Mutton Curry Meal",        desc: "Slow-cooked mutton curry served with rice and pickle.", price: 340, unit: "/ plate", available: true },
+    { id: "bv-coffee",   category: "Beverages", name: "Filter Coffee",            desc: "Ground and brewed fresh through the day.", price: 40, unit: "/ cup", available: true },
+    { id: "bv-majjiga",  category: "Beverages", name: "Spiced Majjiga",           desc: "Chilled buttermilk tempered with curry leaf and green chilli.", price: 35, unit: "/ glass", available: true },
+    { id: "bv-limesoda", category: "Beverages", name: "Fresh Lime Soda",          desc: "Sweet, salted, or mixed — made to order at the counter.", price: 50, unit: "/ glass", available: true },
+    { id: "ds-bobbatlu", category: "Desserts",  name: "Bobbatlu",                 desc: "Sweet lentil-stuffed flatbread, served warm with ghee.", price: 60, unit: "/ piece", available: true },
+    { id: "ds-payasam",  category: "Desserts",  name: "Semiya Payasam",           desc: "Vermicelli simmered in milk with cashew and cardamom.", price: 55, unit: "/ bowl", available: true },
+    { id: "ds-kova",     category: "Desserts",  name: "Kova Sweet",               desc: "Milk-solid sweet from the local dairy.", price: 45, unit: "/ piece", available: true },
+
+    /* Chicken */
+    { id: "ch-biryani",    category: "Chicken", name: "Chicken Biryani",     desc: "Layered basmati rice cooked with spiced chicken.", price: 200, unit: "/ plate" , available: true },
+    { id: "ch-friedrice",  category: "Chicken", name: "Chicken Fried Rice",  desc: "Wok-tossed rice with chicken and vegetables.", price: 140, unit: "/ plate" , available: true },
+    { id: "ch-noodles",    category: "Chicken", name: "Chicken Noodles",     desc: "Stir-fried noodles with chicken and spring onion.", price: 140, unit: "/ plate" , available: true },
+    { id: "ch-65",         category: "Chicken", name: "Chicken 65",          desc: "Deep-fried spiced chicken bites, a South Indian classic.", price: 170, unit: "/ plate" , available: true },
+    { id: "ch-tikka",      category: "Chicken", name: "Chicken Tikka",       desc: "Char-grilled marinated chicken chunks.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-tandoori",   category: "Chicken", name: "Chicken Tandoori",    desc: "Clay-oven roasted chicken with tandoori spice.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-kebab",      category: "Chicken", name: "Chicken Kebab",       desc: "Skewered minced chicken, grilled and smoky.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-curry",      category: "Chicken", name: "Chicken Curry",       desc: "Home-style chicken curry in a spiced onion-tomato base.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-masala",     category: "Chicken", name: "Chicken Masala",      desc: "Rich, thick masala gravy with tender chicken.", price: 200, unit: "/ plate" , available: true },
+    { id: "ch-butter",     category: "Chicken", name: "Butter Chicken",      desc: "Creamy tomato-butter gravy with grilled chicken.", price: 220, unit: "/ plate" , available: true },
+    { id: "ch-chilli",     category: "Chicken", name: "Chilli Chicken",      desc: "Indo-Chinese style chicken tossed in chilli-soy sauce.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-manchurian", category: "Chicken", name: "Chicken Manchurian",  desc: "Fried chicken tossed in a tangy Manchurian sauce.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-lollipop",   category: "Chicken", name: "Chicken Lollipop",    desc: "Frenched chicken wings, deep-fried and spiced.", price: 190, unit: "/ plate" , available: true },
+    { id: "ch-wings",      category: "Chicken", name: "Chicken Wings",       desc: "Crispy fried wings tossed in house spice.", price: 180, unit: "/ plate" , available: true },
+    { id: "ch-555",        category: "Chicken", name: "Chicken 555",         desc: "Extra spicy deep-fried chicken, a fiery favorite.", price: 200, unit: "/ plate" , available: true },
+    { id: "ch-chettinad",  category: "Chicken", name: "Chicken Chettinad",   desc: "Fiery Chettinad-style chicken with roasted spices.", price: 210, unit: "/ plate" , available: true },
+    { id: "ch-korma",      category: "Chicken", name: "Chicken Korma",       desc: "Mild, creamy chicken curry with cashew gravy.", price: 210, unit: "/ plate" , available: true },
+    { id: "ch-kadai",      category: "Chicken", name: "Kadai Chicken",       desc: "Chicken cooked with capsicum in a kadai masala.", price: 210, unit: "/ plate" , available: true },
+    { id: "ch-pepper",     category: "Chicken", name: "Pepper Chicken",      desc: "Dry-roasted chicken tossed in crushed black pepper.", price: 200, unit: "/ plate" , available: true },
+
+    /* Mutton */
+    { id: "mt-biryani", category: "Mutton", name: "Mutton Biryani",    desc: "Slow-cooked basmati rice layered with tender mutton.", price: 260, unit: "/ plate" , available: true },
+    { id: "mt-curry",   category: "Mutton", name: "Mutton Curry",      desc: "Traditional mutton curry simmered until tender.", price: 250, unit: "/ plate" , available: true },
+    { id: "mt-masala",  category: "Mutton", name: "Mutton Masala",     desc: "Thick, spiced mutton masala gravy.", price: 260, unit: "/ plate" , available: true },
+    { id: "mt-kebab",   category: "Mutton", name: "Mutton Kebab",      desc: "Skewered spiced minced mutton, char-grilled.", price: 240, unit: "/ plate" , available: true },
+    { id: "mt-chops",   category: "Mutton", name: "Mutton Chops",      desc: "Grilled mutton chops marinated in house spice.", price: 260, unit: "/ plate" , available: true },
+    { id: "mt-roganjosh",category:"Mutton", name: "Mutton Rogan Josh", desc: "Kashmiri-style mutton curry with a deep red gravy.", price: 270, unit: "/ plate" , available: true },
+    { id: "mt-paya",     category: "Mutton", name: "Mutton Paya",      desc: "Slow-cooked mutton trotters in a spiced broth.", price: 220, unit: "/ plate" , available: true },
+    { id: "mt-keema",    category: "Mutton", name: "Keema Curry",      desc: "Minced mutton cooked in a spiced onion-tomato base.", price: 230, unit: "/ plate" , available: true },
+    { id: "mt-brainfry", category: "Mutton", name: "Brain Fry",        desc: "Pan-fried mutton brain masala, a regional specialty.", price: 220, unit: "/ plate" , available: true },
+
+    /* Seafood */
+    { id: "sf-fishfry",   category: "Seafood", name: "Fish Fry",        desc: "Crisp shallow-fried fish marinated in spices.", price: 180, unit: "/ plate" , available: true },
+    { id: "sf-fishcurry", category: "Seafood", name: "Fish Curry",      desc: "Tangy fish curry cooked in a tamarind-spiced gravy.", price: 190, unit: "/ plate" , available: true },
+    { id: "sf-fishtikka", category: "Seafood", name: "Fish Tikka",      desc: "Char-grilled marinated fish chunks.", price: 200, unit: "/ plate" , available: true },
+    { id: "sf-fishbiryani",category:"Seafood", name: "Fish Biryani",    desc: "Fragrant rice layered with spiced fish.", price: 220, unit: "/ plate" , available: true },
+    { id: "sf-prawnfry",  category: "Seafood", name: "Prawn Fry",       desc: "Pan-fried prawns tossed in a dry spice masala.", price: 220, unit: "/ plate" , available: true },
+    { id: "sf-prawncurry",category: "Seafood", name: "Prawn Curry",     desc: "Prawns simmered in a coconut-spiced curry.", price: 230, unit: "/ plate" , available: true },
+    { id: "sf-prawnbiryani",category:"Seafood", name: "Prawn Biryani",  desc: "Basmati rice layered with spiced prawns.", price: 250, unit: "/ plate" , available: true },
+
+    /* Egg */
+    { id: "eg-biryani",   category: "Egg", name: "Egg Biryani",     desc: "Fragrant rice layered with spiced boiled eggs.", price: 110, unit: "/ plate" , available: true },
+    { id: "eg-curry",     category: "Egg", name: "Egg Curry",       desc: "Boiled eggs simmered in a spiced onion-tomato gravy.", price: 80, unit: "/ plate" , available: true },
+    { id: "eg-friedrice", category: "Egg", name: "Egg Fried Rice",  desc: "Wok-tossed rice with scrambled egg and vegetables.", price: 90, unit: "/ plate" , available: true },
+
+    /* Fast Food */
+    { id: "ff-shawarma",  category: "Fast Food", name: "Chicken Shawarma",  desc: "Rolled flatbread with spiced chicken and sauces.", price: 100, unit: "/ piece" , available: true },
+    { id: "ff-burger",    category: "Fast Food", name: "Chicken Burger",    desc: "Grilled chicken patty burger with fresh salad.", price: 90, unit: "/ piece" , available: true },
+    { id: "ff-roll",      category: "Fast Food", name: "Chicken Roll",      desc: "Spiced chicken wrapped in a soft paratha roll.", price: 70, unit: "/ piece" , available: true },
+    { id: "ff-sandwich",  category: "Fast Food", name: "Chicken Sandwich",  desc: "Grilled sandwich stuffed with spiced chicken.", price: 80, unit: "/ piece" , available: true },
+    { id: "ff-pizza",     category: "Fast Food", name: "Chicken Pizza",     desc: "Wood-fired pizza topped with spiced chicken.", price: 150, unit: "/ piece" , available: true },
+
+    /* More Chicken */
+    { id: "ch-dragon", category: "Chicken", name: "Chicken Dragon", desc: "Crispy chicken tossed with peppers, onion and a spicy Indo-Chinese sauce.", price: 210, unit: "/ plate", available: true },
+    { id: "ch-garlic", category: "Chicken", name: "Garlic Chicken", desc: "Tender chicken tossed with roasted garlic, herbs and mild spices.", price: 200, unit: "/ plate", available: true },
+    { id: "ch-majestic", category: "Chicken", name: "Chicken Majestic", desc: "Crispy boneless chicken tossed with curry leaves and creamy spices.", price: 210, unit: "/ plate", available: true },
+
+    /* More Mutton */
+    { id: "mt-fry", category: "Mutton", name: "Mutton Fry", desc: "Tender mutton pieces pan-fried with onions, curry leaves and spices.", price: 260, unit: "/ plate", available: true },
+    { id: "mt-sukka", category: "Mutton", name: "Mutton Sukka", desc: "Dry mutton preparation cooked with roasted coconut and South Indian spices.", price: 270, unit: "/ plate", available: true },
+    { id: "mt-bone", category: "Mutton", name: "Mutton Bone Fry", desc: "Slow-cooked mutton pieces finished with a peppery dry masala.", price: 250, unit: "/ plate", available: true },
+
+    /* More Seafood */
+    { id: "sf-fishapollo", category: "Seafood", name: "Fish Apollo", desc: "Crispy fish strips tossed in a tangy chilli and curry-leaf sauce.", price: 220, unit: "/ plate", available: true },
+    { id: "sf-chilliprawn", category: "Seafood", name: "Chilli Prawn", desc: "Juicy prawns tossed with onion, capsicum and chilli sauce.", price: 240, unit: "/ plate", available: true },
+    { id: "sf-crab", category: "Seafood", name: "Crab Masala", desc: "Fresh crab cooked in a rich, aromatic South Indian masala.", price: 280, unit: "/ plate", available: true },
+
+    /* More Egg */
+    { id: "eg-omelette", category: "Egg", name: "Masala Omelette", desc: "Fluffy omelette with onion, green chilli, coriander and spices.", price: 60, unit: "/ plate", available: true },
+    { id: "eg-bhurji", category: "Egg", name: "Egg Bhurji", desc: "Scrambled eggs cooked with onion, tomato, chilli and Indian spices.", price: 75, unit: "/ plate", available: true },
+    { id: "eg-chilli", category: "Egg", name: "Chilli Egg", desc: "Crispy egg pieces tossed with chilli, onion and Indo-Chinese sauce.", price: 100, unit: "/ plate", available: true },
+
+    /* Vegetarian */
+    { id: "vg-paneerbutter", category: "Meals", name: "Paneer Butter Masala", desc: "Soft paneer in a creamy tomato-butter gravy with aromatic spices.", price: 180, unit: "/ plate", available: true },
+    { id: "vg-paneertikka", category: "Meals", name: "Paneer Tikka", desc: "Char-grilled marinated paneer with peppers and onion.", price: 190, unit: "/ plate", available: true },
+    { id: "vg-gobimanch", category: "Fast Food", name: "Gobi Manchurian", desc: "Crispy cauliflower tossed in a tangy Indo-Chinese Manchurian sauce.", price: 130, unit: "/ plate", available: true },
+    { id: "vg-gobifry", category: "Fast Food", name: "Gobi 65", desc: "Crispy cauliflower fritters coated in South Indian spices.", price: 120, unit: "/ plate", available: true },
+
+    /* More Fast Food */
+    { id: "ff-fries", category: "Fast Food", name: "French Fries", desc: "Crispy golden potato fries served hot.", price: 80, unit: "/ plate", available: true },
+    { id: "ff-chillifries", category: "Fast Food", name: "Chilli Fries", desc: "Crispy fries tossed with chilli, onion and house seasoning.", price: 100, unit: "/ plate", available: true },
+    { id: "ff-vegnoodles", category: "Fast Food", name: "Veg Noodles", desc: "Stir-fried noodles with fresh vegetables and house seasoning.", price: 110, unit: "/ plate", available: true },
+    { id: "ff-vegburger", category: "Fast Food", name: "Veg Burger", desc: "Crispy vegetable patty burger with fresh salad and sauce.", price: 80, unit: "/ piece", available: true },
+
+    /* More Soups */
+    { id: "sp-sweetcorn", category: "Soups", name: "Sweet Corn Soup", desc: "Creamy-light sweet corn soup with vegetables and spring onion.", price: 80, unit: "/ bowl", available: true },
+    { id: "sp-tomato", category: "Soups", name: "Tomato Soup", desc: "Smooth tomato soup finished with herbs and black pepper.", price: 70, unit: "/ bowl", available: true },
+
+    /* More Desserts & Beverages */
+    { id: "ds-gulabjamun", category: "Desserts", name: "Gulab Jamun", desc: "Soft milk-solid dumplings soaked in warm sugar syrup.", price: 60, unit: "/ 2 pieces", available: true },
+    { id: "ds-doubleka", category: "Desserts", name: "Double Ka Meetha", desc: "Fried bread dessert with milk, saffron, nuts and cardamom.", price: 70, unit: "/ bowl", available: true },
+    { id: "bv-mangolassi", category: "Beverages", name: "Mango Lassi", desc: "Chilled creamy yogurt drink blended with ripe mango.", price: 80, unit: "/ glass", available: true },
+    { id: "bv-sweetlassi", category: "Beverages", name: "Sweet Lassi", desc: "Thick chilled yogurt drink lightly sweetened and refreshing.", price: 60, unit: "/ glass", available: true },
+
+    /* More Chicken */
+    { id:"ch-garlic", category:"Chicken", name:"Garlic Chicken", desc:"Crispy chicken tossed with roasted garlic and spices.", price:190, unit:"/ plate", available:true },
+    { id:"ch-dragon", category:"Chicken", name:"Chicken Dragon", desc:"Crispy chicken tossed in a hot, sweet and spicy sauce.", price:200, unit:"/ plate", available:true },
+    { id:"ch-majestic", category:"Chicken", name:"Chicken Majestic", desc:"Tender fried chicken with creamy herbs and green chilli.", price:210, unit:"/ plate", available:true },
+    { id:"ch-afghani", category:"Chicken", name:"Afghani Chicken", desc:"Creamy marinated chicken grilled with mild spices.", price:220, unit:"/ plate", available:true },
+    { id:"ch-malai", category:"Chicken", name:"Chicken Malai Tikka", desc:"Creamy marinated chicken grilled until tender.", price:220, unit:"/ plate", available:true },
+    { id:"ch-hyderabadi", category:"Chicken", name:"Hyderabadi Chicken", desc:"Spicy chicken cooked with roasted whole spices and herbs.", price:210, unit:"/ plate", available:true },
+    { id:"ch-kolhapuri", category:"Chicken", name:"Chicken Kolhapuri", desc:"Hot aromatic chicken curry with roasted masala.", price:210, unit:"/ plate", available:true },
+    { id:"ch-sukka", category:"Chicken", name:"Chicken Sukka", desc:"Dry chicken cooked with coconut and roasted spices.", price:200, unit:"/ plate", available:true },
+    { id:"ch-liver", category:"Chicken", name:"Chicken Liver Fry", desc:"Chicken liver pan-fried with onions and spices.", price:170, unit:"/ plate", available:true },
+    { id:"ch-mughlai", category:"Chicken", name:"Mughlai Chicken", desc:"Rich creamy chicken curry with aromatic whole spices.", price:220, unit:"/ plate", available:true },
+
+    /* More Mutton */
+    { id:"mt-fry", category:"Mutton", name:"Mutton Fry", desc:"Tender mutton fried with onion, curry leaf and spices.", price:260, unit:"/ plate", available:true },
+    { id:"mt-sukka", category:"Mutton", name:"Mutton Sukka", desc:"Dry mutton cooked with coconut, pepper and spices.", price:270, unit:"/ plate", available:true },
+    { id:"mt-bonefry", category:"Mutton", name:"Mutton Bone Fry", desc:"Spiced mutton pieces cooked with tender bones.", price:250, unit:"/ plate", available:true },
+    { id:"mt-kadai", category:"Mutton", name:"Kadai Mutton", desc:"Mutton cooked with capsicum and fresh kadai masala.", price:270, unit:"/ plate", available:true },
+    { id:"mt-chettinad", category:"Mutton", name:"Mutton Chettinad", desc:"Fiery mutton curry with roasted Chettinad spices.", price:280, unit:"/ plate", available:true },
+    { id:"mt-shahi", category:"Mutton", name:"Shahi Mutton", desc:"Rich mutton curry finished with creamy aromatic gravy.", price:290, unit:"/ plate", available:true },
+    { id:"mt-liver", category:"Mutton", name:"Mutton Liver Fry", desc:"Tender mutton liver tossed with onions and pepper.", price:220, unit:"/ plate", available:true },
+    { id:"mt-roast", category:"Mutton", name:"Mutton Roast", desc:"Slow-cooked mutton roasted with pepper and spices.", price:280, unit:"/ plate", available:true },
+
+    /* More Seafood */
+    { id:"sf-chillifish", category:"Seafood", name:"Chilli Fish", desc:"Crispy fish tossed with chilli, onion and capsicum.", price:210, unit:"/ plate", available:true },
+    { id:"sf-fishapollo", category:"Seafood", name:"Fish Apollo", desc:"Crispy fish tossed in a spicy Apollo-style sauce.", price:220, unit:"/ plate", available:true },
+    { id:"sf-garlicfish", category:"Seafood", name:"Garlic Fish", desc:"Pan-fried fish finished with roasted garlic and herbs.", price:220, unit:"/ plate", available:true },
+    { id:"sf-prawn65", category:"Seafood", name:"Prawn 65", desc:"Crispy prawns marinated with South Indian spices.", price:240, unit:"/ plate", available:true },
+    { id:"sf-chilliprawn", category:"Seafood", name:"Chilli Prawn", desc:"Juicy prawns tossed with chilli, onion and capsicum.", price:240, unit:"/ plate", available:true },
+    { id:"sf-garlicprawn", category:"Seafood", name:"Garlic Prawn", desc:"Prawns sautéed with roasted garlic and herbs.", price:250, unit:"/ plate", available:true },
+    { id:"sf-crabmasala", category:"Seafood", name:"Crab Masala", desc:"Crab cooked in rich roasted onion and spice masala.", price:280, unit:"/ plate", available:true },
+    { id:"sf-crabfry", category:"Seafood", name:"Crab Fry", desc:"Fresh crab pieces fried with pepper and aromatic spices.", price:280, unit:"/ plate", available:true },
+    { id:"sf-fish65", category:"Seafood", name:"Fish 65", desc:"Crispy bite-sized fish coated in spicy 65 masala.", price:210, unit:"/ plate", available:true },
+
+    /* More Egg */
+    { id:"eg-omelette", category:"Egg", name:"Masala Omelette", desc:"Egg omelette cooked with onion, chilli and coriander.", price:60, unit:"/ plate", available:true },
+    { id:"eg-bhurji", category:"Egg", name:"Egg Bhurji", desc:"Scrambled eggs cooked with onion, tomato and green chilli.", price:70, unit:"/ plate", available:true },
+    { id:"eg-chilli", category:"Egg", name:"Chilli Egg", desc:"Crispy egg pieces tossed in spicy chilli sauce.", price:100, unit:"/ plate", available:true },
+    { id:"eg-pepper", category:"Egg", name:"Pepper Egg", desc:"Boiled eggs tossed with cracked black pepper and onions.", price:80, unit:"/ plate", available:true },
+    { id:"eg-masala-boiled", category:"Egg", name:"Masala Boiled Egg", desc:"Boiled eggs coated with house masala and fresh herbs.", price:60, unit:"/ plate", available:true },
+
+    /* More Fast Food */
+    { id:"ff-gobi65", category:"Fast Food", name:"Gobi 65", desc:"Crispy cauliflower bites fried with South Indian spices.", price:100, unit:"/ plate", available:true },
+    { id:"ff-gobimanchurian", category:"Fast Food", name:"Gobi Manchurian", desc:"Crispy cauliflower tossed in tangy Manchurian sauce.", price:110, unit:"/ plate", available:true },
+    { id:"ff-vegnoodles", category:"Fast Food", name:"Veg Noodles", desc:"Stir-fried noodles with fresh vegetables and spring onion.", price:100, unit:"/ plate", available:true },
+    { id:"ff-chillipaneer", category:"Fast Food", name:"Chilli Paneer", desc:"Crispy paneer tossed with chilli, onion and capsicum.", price:150, unit:"/ plate", available:true },
+    { id:"ff-paneertikka", category:"Fast Food", name:"Paneer Tikka", desc:"Char-grilled paneer cubes marinated in Indian spices.", price:160, unit:"/ plate", available:true },
+    { id:"ff-vegburger", category:"Fast Food", name:"Veg Burger", desc:"Crispy vegetable patty with salad and sauces.", price:80, unit:"/ piece", available:true },
+    { id:"ff-fries", category:"Fast Food", name:"French Fries", desc:"Crispy golden potato fries served hot.", price:80, unit:"/ plate", available:true },
+    { id:"ff-cheesefries", category:"Fast Food", name:"Cheese Fries", desc:"Hot crispy fries topped with melted cheese.", price:110, unit:"/ plate", available:true },
+    { id:"ff-paneerroll", category:"Fast Food", name:"Paneer Roll", desc:"Spiced paneer wrapped in soft paratha with sauces.", price:90, unit:"/ piece", available:true },
+    { id:"ff-vegmanchurian", category:"Fast Food", name:"Veg Manchurian", desc:"Vegetable dumplings tossed in glossy Manchurian sauce.", price:110, unit:"/ plate", available:true },
+    { id:"ff-momos", category:"Fast Food", name:"Veg Momos", desc:"Steamed vegetable dumplings served with spicy chutney.", price:100, unit:"/ plate", available:true },
+    { id:"ff-chickenmomos", category:"Fast Food", name:"Chicken Momos", desc:"Steamed chicken dumplings served with spicy chutney.", price:130, unit:"/ plate", available:true },
+
+    /* More Meals */
+    { id:"ml-paneer", category:"Meals", name:"Paneer Curry Meal", desc:"Paneer curry served with rice, dal, rasam and side dish.", price:220, unit:"/ plate", available:true },
+    { id:"ml-chickenbiryani", category:"Meals", name:"Chicken Biryani Meal", desc:"Chicken biryani served with raita, salan and boiled egg.", price:240, unit:"/ plate", available:true },
+    { id:"ml-muttonbiryani", category:"Meals", name:"Mutton Biryani Meal", desc:"Mutton biryani served with raita, salan and boiled egg.", price:300, unit:"/ plate", available:true },
+    { id:"ml-fish", category:"Meals", name:"Fish Curry Meal", desc:"Fish curry served with rice, dal, rasam and vegetable side.", price:230, unit:"/ plate", available:true },
+    { id:"ml-prawn", category:"Meals", name:"Prawn Curry Meal", desc:"Prawn curry served with steamed rice and traditional sides.", price:270, unit:"/ plate", available:true },
+
+    /* More Soups */
+    { id:"sp-sweetcorn", category:"Soups", name:"Sweet Corn Soup", desc:"Comforting soup with sweet corn and vegetables.", price:80, unit:"/ bowl", available:true },
+    { id:"sp-tomato", category:"Soups", name:"Tomato Soup", desc:"Smooth tomato soup seasoned with herbs and pepper.", price:70, unit:"/ bowl", available:true },
+    { id:"sp-hotandsour", category:"Soups", name:"Hot and Sour Soup", desc:"Spicy and tangy soup with vegetables.", price:90, unit:"/ bowl", available:true },
+    { id:"sp-manchow", category:"Soups", name:"Manchow Soup", desc:"Spicy Indo-Chinese soup topped with crispy noodles.", price:90, unit:"/ bowl", available:true },
+
+    /* More Desserts */
+    { id:"ds-gulabjamun", category:"Desserts", name:"Gulab Jamun", desc:"Soft milk-solid dumplings soaked in warm sugar syrup.", price:60, unit:"/ 2 pieces", available:true },
+    { id:"ds-doubleka", category:"Desserts", name:"Double Ka Meetha", desc:"Fried bread dessert soaked in sweet milk and nuts.", price:80, unit:"/ bowl", available:true },
+    { id:"ds-carrothalwa", category:"Desserts", name:"Carrot Halwa", desc:"Slow-cooked carrot dessert with milk, ghee and nuts.", price:80, unit:"/ bowl", available:true },
+    { id:"ds-vanilla", category:"Desserts", name:"Vanilla Ice Cream", desc:"Creamy vanilla ice cream served chilled.", price:70, unit:"/ scoop", available:true },
+
+    /* More Beverages */
+    { id:"bv-coldcoffee", category:"Beverages", name:"Cold Coffee", desc:"Chilled blended coffee with milk and creamy finish.", price:90, unit:"/ glass", available:true },
+    { id:"bv-chocolatemilkshake", category:"Beverages", name:"Chocolate Milkshake", desc:"Rich chilled chocolate milkshake served cold.", price:100, unit:"/ glass", available:true },
+    { id:"bv-pineapplejuice", category:"Beverages", name:"Fresh Pineapple Juice", desc:"Freshly prepared chilled pineapple juice.", price:80, unit:"/ glass", available:true },
+    { id:"bv-watermelonjuice", category:"Beverages", name:"Fresh Watermelon Juice", desc:"Refreshing chilled watermelon juice.", price:70, unit:"/ glass", available:true },
+
+    /* Soups */
+    { id: "sp-chicken", category: "Soups", name: "Chicken Soup", desc: "Warm, light chicken broth soup.", price: 70, unit: "/ bowl" , available: true },
+    { id: "sp-mutton",  category: "Soups", name: "Mutton Soup",  desc: "Slow-simmered mutton bone broth soup.", price: 90, unit: "/ bowl" }
+  ];
+
+  function ensureSeed() {
+    const existing = JSON.parse(localStorage.getItem(KEYS.items) || "null");
+    if (!Array.isArray(existing) || existing.length === 0) {
+      localStorage.setItem(KEYS.items, JSON.stringify(DEFAULT_ITEMS));
+      return;
+    }
+
+    // Upgrade the browser-local menu safely. Keep custom images/availability,
+    // but always restore the correct category/name/description/price/unit for
+    // every built-in item. This fixes old saved data that had missing or wrong
+    // categories, so Chicken, Mutton, Seafood, Egg, Fast Food, Soups, etc.
+    // always contain the complete menu.
+    const byId = new Map(existing.map(item => [item.id, item]));
+    DEFAULT_ITEMS.forEach(def => {
+      const old = byId.get(def.id);
+      byId.set(def.id, old ? {
+        ...def,
+        image: old.image || def.image,
+        available: old.available === false ? false : true
+      } : { ...def });
+    });
+    localStorage.setItem(KEYS.items, JSON.stringify(Array.from(byId.values())));
+  }
+
+  function getItems() { return JSON.parse(localStorage.getItem(KEYS.items) || "[]"); }
+  function saveItems(items) { localStorage.setItem(KEYS.items, JSON.stringify(items)); }
+
+  function getCart() { return JSON.parse(localStorage.getItem(KEYS.cart) || "[]"); }
+  function saveCart(cart) { localStorage.setItem(KEYS.cart, JSON.stringify(cart)); }
+  function addToCart(itemId) {
+    const cart = getCart();
+    const line = cart.find(c => c.itemId === itemId);
+    if (line) line.qty += 1;
+    else cart.push({ itemId, qty: 1 });
+    saveCart(cart);
+    return cart;
+  }
+  function cartCount() { return getCart().reduce((n, c) => n + c.qty, 0); }
+
+  function getOrders() { return JSON.parse(localStorage.getItem(KEYS.orders) || "[]"); }
+  function saveOrders(list) { localStorage.setItem(KEYS.orders, JSON.stringify(list)); }
+
+  return { ensureSeed, getItems, saveItems, getCart, saveCart, addToCart, cartCount, getOrders, saveOrders };
+})();
+
+/* ---------------------------------------------------------
+   Header: mobile nav toggle
+   --------------------------------------------------------- */
+function initHeader() {
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+    links.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => {
+        links.classList.remove("open");
+        toggle.textContent = "Menu";
+      })
+    );
+  }
+  const badge = document.querySelector("[data-cart-badge]");
+  if (badge) {
+    const n = Store.cartCount();
+    badge.textContent = n;
+    badge.style.display = n > 0 ? "inline-flex" : "none";
+  }
+}
+
+/* ---------------------------------------------------------
+   WhatsApp order notification
+   Change HOTEL_WHATSAPP_NUMBER to your real number in
+   international format, no +, no spaces (e.g. "919000000000").
+   --------------------------------------------------------- */
+const HOTEL_WHATSAPP_NUMBER = "919000000000";
+
+function buildWhatsAppLink(order) {
+  const lines = [
+    `New order — ${order.id}`,
+    `Name: ${order.guestName}`,
+    `Phone: ${order.phone}`,
+    `Type: ${order.orderType}`,
+    `Date/Time: ${order.visitDate} ${order.visitTime}`,
+    order.partySize ? `Party size: ${order.partySize}` : null,
+    "",
+    "Items:",
+    ...order.items.map(i => `- ${i.name} x${i.qty} (${formatINR(i.price * i.qty)})`),
+    "",
+    `Total: ${formatINR(order.total)}`,
+    order.notes ? `Notes: ${order.notes}` : null
+  ].filter(Boolean).join("\n");
+  return `https://wa.me/${HOTEL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
+}
+
+/* ---------------------------------------------------------
+   Toast helper
+   --------------------------------------------------------- */
+let toastTimer = null;
+function showToast(message) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function formatINR(n) {
+  return "₹" + Number(n).toLocaleString("en-IN");
+}
+
+/* ---------------------------------------------------------
+   Page transitions: fade out before navigating internally,
+   fade in on load, so page changes feel intentional instead
+   of an abrupt jump.
+   --------------------------------------------------------- */
+function initPageTransitions() {
+  requestAnimationFrame(() => document.body.classList.add("page-visible"));
+
+  document.querySelectorAll('a[href$=".html"]').forEach(a => {
+    if (a.target === "_blank") return;
+    a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("http") || href.startsWith("#")) return;
+      e.preventDefault();
+      document.body.classList.remove("page-visible");
+      document.body.classList.add("page-leaving");
+      setTimeout(() => { window.location.href = href; }, 220);
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   Subtle 3D tilt on cards, following the cursor.
+   --------------------------------------------------------- */
+function initTilt() {
+  const els = document.querySelectorAll(".feature, .item-card, .stat-card");
+  els.forEach(el => {
+    if (el.dataset.tiltReady) return;
+    el.dataset.tiltReady = "1";
+    el.classList.add("tilt");
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(700px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-3px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+}
+
+/* ---------------------------------------------------------
+   Fade sections in as they scroll into view.
+   --------------------------------------------------------- */
+function initScrollReveal() {
+  const targets = document.querySelectorAll(
+    ".feature, .item-card, .panel, .stat-card, .quote, .section-head"
+  );
+  const io = window.__srIO || (window.__srIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 }));
+  targets.forEach(el => {
+    if (el.dataset.revealReady) return;
+    el.dataset.revealReady = "1";
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+
+  /* Safety net: never leave content permanently invisible */
+  clearTimeout(window.__srFallback);
+  window.__srFallback = setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.in-view)").forEach(el => el.classList.add("in-view"));
+  }, 1200);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  Store.ensureSeed();
+  initHeader();
+  initPageTransitions();
+  initScrollReveal();
+  initTilt();
+});
+
+</script>
+<script>
+  const ICONS = {
+    Breakfast: '<svg viewBox="0 0 100 100"><circle cx="50" cy="60" r="17" fill="#e2a33d"/><line x1="50" y1="18" x2="50" y2="32" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="18" y1="32" x2="27" y2="41" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="82" y1="32" x2="73" y2="41" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="12" y1="60" x2="26" y2="60" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="88" y1="60" x2="74" y2="60" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/></svg>',
+    Meals: '<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="26" fill="none" stroke="#f7ecd9" stroke-width="4"/><line x1="50" y1="55" x2="50" y2="20" stroke="#f7ecd9" stroke-width="4"/><line x1="50" y1="20" x2="66" y2="20" stroke="#f7ecd9" stroke-width="4"/></svg>',
+    Beverages: '<svg viewBox="0 0 100 100"><path d="M28 32 H68 L63 76 A6 6 0 0 1 57 82 H39 A6 6 0 0 1 33 76 Z" fill="none" stroke="#f7ecd9" stroke-width="4"/><path d="M68 38 H80 A9 9 0 0 1 80 56 H66" fill="none" stroke="#f7ecd9" stroke-width="4"/></svg>',
+    Desserts: '<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="24" fill="none" stroke="#f7ecd9" stroke-width="4"/><path d="M38 55 Q50 38 62 55 Q50 72 38 55 Z" fill="#e2a33d"/></svg>',
+    Seafood: '<svg viewBox="0 0 100 100"><path d="M15 55 Q40 30 65 55 Q40 80 15 55 Z" fill="none" stroke="#f7ecd9" stroke-width="4"/><path d="M65 55 L85 42 L80 55 L85 68 Z" fill="#e2a33d"/><circle cx="30" cy="50" r="2.5" fill="#f7ecd9"/></svg>',
+    Egg: '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="22" ry="28" fill="none" stroke="#f7ecd9" stroke-width="4"/><circle cx="50" cy="55" r="10" fill="#e2a33d"/></svg>',
+    Soups: '<svg viewBox="0 0 100 100"><path d="M25 45 H75 L70 68 A20 14 0 0 1 30 68 Z" fill="none" stroke="#f7ecd9" stroke-width="4"/><line x1="20" y1="45" x2="80" y2="45" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><path d="M40 30 Q44 22 40 16" fill="none" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/><path d="M55 30 Q59 22 55 16" fill="none" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/></svg>',
+    Biryani: '<svg viewBox="0 0 100 100"><path d="M25 55 H75 L70 78 A5 5 0 0 1 65 82 H35 A5 5 0 0 1 30 78 Z" fill="none" stroke="#f7ecd9" stroke-width="4"/><ellipse cx="50" cy="55" rx="25" ry="6" fill="none" stroke="#f7ecd9" stroke-width="4"/><path d="M40 40 Q40 30 46 30" fill="none" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/><path d="M54 40 Q54 30 60 30" fill="none" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/></svg>',
+    FriedRice: '<svg viewBox="0 0 100 100"><path d="M22 50 H78 Q75 78 50 78 Q25 78 22 50 Z" fill="none" stroke="#f7ecd9" stroke-width="4"/><circle cx="42" cy="45" r="2" fill="#e2a33d"/><circle cx="55" cy="42" r="2" fill="#e2a33d"/><circle cx="60" cy="50" r="2" fill="#e2a33d"/><line x1="75" y1="20" x2="70" y2="45" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/></svg>',
+    Noodles: '<svg viewBox="0 0 100 100"><path d="M30 60 Q35 45 50 50 Q65 55 60 40 Q56 28 45 32" fill="none" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="65" y1="20" x2="55" y2="55" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/><line x1="72" y1="22" x2="62" y2="57" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/></svg>',
+    Curry: '<svg viewBox="0 0 100 100"><path d="M22 45 H78 Q75 78 50 78 Q25 78 22 45 Z" fill="none" stroke="#f7ecd9" stroke-width="4"/><circle cx="78" cy="28" r="8" fill="none" stroke="#e2a33d" stroke-width="3"/><line x1="72" y1="34" x2="60" y2="46" stroke="#e2a33d" stroke-width="3" stroke-linecap="round"/></svg>',
+    Grill: '<svg viewBox="0 0 100 100"><line x1="20" y1="50" x2="80" y2="50" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><rect x="32" y="42" width="12" height="16" rx="3" fill="none" stroke="#f7ecd9" stroke-width="3"/><rect x="50" y="42" width="12" height="16" rx="3" fill="none" stroke="#f7ecd9" stroke-width="3"/><path d="M50 75 Q45 68 50 62 Q55 68 50 75Z" fill="#e2a33d"/></svg>',
+    StirFry: '<svg viewBox="0 0 100 100"><path d="M15 45 Q50 65 85 45" fill="none" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="15" y1="45" x2="5" y2="35" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="85" y1="45" x2="95" y2="35" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="38" r="2" fill="#e2a33d"/><circle cx="55" cy="35" r="2" fill="#e2a33d"/><circle cx="50" cy="42" r="2" fill="#e2a33d"/></svg>',
+    Burger: '<svg viewBox="0 0 100 100"><path d="M20 40 Q50 20 80 40" fill="none" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/><line x1="18" y1="50" x2="82" y2="50" stroke="#e2a33d" stroke-width="5" stroke-linecap="round"/><path d="M20 60 Q50 78 80 60" fill="none" stroke="#f7ecd9" stroke-width="4" stroke-linecap="round"/></svg>',
+    Sandwich: '<svg viewBox="0 0 100 100"><path d="M20 75 L50 25 L80 75 Z" fill="none" stroke="#f7ecd9" stroke-width="4" stroke-linejoin="round"/><line x1="30" y1="58" x2="70" y2="58" stroke="#e2a33d" stroke-width="3"/></svg>',
+    Pizza: '<svg viewBox="0 0 100 100"><path d="M50 20 L85 80 L15 80 Z" fill="none" stroke="#f7ecd9" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="50" r="3" fill="#e2a33d"/><circle cx="42" cy="62" r="3" fill="#e2a33d"/><circle cx="58" cy="62" r="3" fill="#e2a33d"/></svg>',
+    Wrap: '<svg viewBox="0 0 100 100"><rect x="25" y="35" width="50" height="30" rx="15" fill="none" stroke="#f7ecd9" stroke-width="4"/><line x1="35" y1="35" x2="35" y2="65" stroke="#e2a33d" stroke-width="3"/></svg>'
+  };
+
+  /* Combined image library from the previous working versions.
+     Exact-name photos take priority; the complete older ID library fills the rest.
+     No Pollinations/LoremFlickr/random image service is used. */
+    const DISH_PHOTOS_BY_NAME = {
+    "Chicken Curry Meal": "https://tse1.mm.bing.net/th?q=Chicken+Curry+Meal+cooked+food",
+    "Veg Thali": "https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "Mutton Curry Meal": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mutton%20curry-%20Nagpur-maharashtra-005.jpg",
+    "Filter Coffee": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "Spiced Majjiga": "https://aahaaramonline.com/wp-content/uploads/2020/03/Majjiga_Andhra_Buttermilk.webp",
+    "Fresh Lime Soda": "https://adm.banjara.com.sg/Dynamic/Products/241/Images/menu-pic-fresh-lime-soda-1.jpg",
+    "Bobbatlu": "https://images.aasaan.shop/stores/pavifoods/products/product_images/compressed_1652341375928.webp",
+    "Semiya Payasam": "https://www.sharmispassions.com/wp-content/uploads/2012/04/semiyapayasam_step21.jpg",
+    "Kova Sweet": "https://3.bp.blogspot.com/-7rh-UIWCrTk/TrhbSa9NcFI/AAAAAAAAGN8/sm_MTXFO2cE/s1600/IMG_1173.JPG",
+    "Chicken Biryani": "https://recipebyme.com/assets/images/1754780860605-b80b1ooh.jpg",
+    "Chicken Fried Rice": "https://tse1.mm.bing.net/th?q=Chicken+Fried+Rice+cooked+food",
+    "Chicken Noodles": "https://images.unsplash.com/photo-1552611052-33e04de081de?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "Chicken 65": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "Chicken Tikka": "https://static.wixstatic.com/media/6e28fb_57ea7b17375e47aa853a0253b3ccb01a~mv2.png/v1/fill/w_980%2Ch_815%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/6e28fb_57ea7b17375e47aa853a0253b3ccb01a~mv2.png",
+    "Chicken Tandoori": "https://flavorfeasthub.com/assets/images/1777292828626-235nfbgt.webp",
+    "Chicken Kebab": "https://tse1.mm.bing.net/th?q=Chicken+Kebab+cooked+food",
+    "Chicken Curry": "https://tse1.mm.bing.net/th?q=Chicken+Curry+cooked+food",
+    "Chicken Masala": "https://tse1.mm.bing.net/th?q=Chicken+Masala+cooked+food",
+    "Butter Chicken": "https://sugarspunrun.com/wp-content/uploads/2025/04/Butter-chicken-1-of-1.jpg",
+    "Chilli Chicken": "https://tse1.mm.bing.net/th?q=Chilli+Chicken+cooked+food",
+    "Chicken Manchurian": "https://www.chilitochoc.com/wp-content/uploads/2024/11/serving-spoon-in-manchurian-gravy.jpg",
+    "Chicken Lollipop": "https://s3-ap-southeast-1.amazonaws.com/assets.limetray.com/assets/user_images/menus/original/1522148549_DrumsofHeaven.jpg",
+    "Chicken Wings": "https://tse1.mm.bing.net/th?q=Chicken+Wings+cooked+food",
+    "Chicken 555": "https://tse1.mm.bing.net/th?q=Chicken+555+cooked+food",
+    "Chicken Chettinad": "https://tse1.mm.bing.net/th?q=Chicken+Chettinad+cooked+food",
+    "Chicken Korma": "https://tse1.mm.bing.net/th?q=Chicken+Korma+cooked+food",
+    "Kadai Chicken": "https://tse1.mm.bing.net/th?q=Kadai+Chicken+cooked+food",
+    "Pepper Chicken": "https://tse1.mm.bing.net/th?q=Pepper+Chicken+cooked+food",
+    "Mutton Biryani": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "Mutton Curry": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mutton%20curry-%20Nagpur-maharashtra-005.jpg",
+    "Mutton Masala": "https://tse1.mm.bing.net/th?q=Mutton+Masala+cooked+food",
+    "Mutton Kebab": "https://tse1.mm.bing.net/th?q=Mutton+Kebab+cooked+food",
+    "Mutton Chops": "https://tse1.mm.bing.net/th?q=Mutton+Chops+cooked+food",
+    "Mutton Rogan Josh": "https://tse1.mm.bing.net/th?q=Mutton+Rogan+Josh+cooked+food",
+    "Mutton Paya": "https://tse1.mm.bing.net/th?q=Mutton+Paya+cooked+food",
+    "Keema Curry": "https://tse1.mm.bing.net/th?q=Keema+Curry+cooked+food",
+    "Brain Fry": "https://tse1.mm.bing.net/th?q=Brain+Fry+cooked+food",
+    "Fish Fry": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "Fish Curry": "https://tse1.mm.bing.net/th?q=Fish+Curry+cooked+food",
+    "Fish Tikka": "https://tse1.mm.bing.net/th?q=Fish+Tikka+cooked+food",
+    "Fish Biryani": "https://tse1.mm.bing.net/th?q=Fish+Biryani+cooked+food",
+    "Prawn Fry": "https://tse1.mm.bing.net/th?q=Prawn+Fry+cooked+food",
+    "Prawn Curry": "https://tse1.mm.bing.net/th?q=Prawn+Curry+cooked+food",
+    "Prawn Biryani": "https://tse1.mm.bing.net/th?q=Prawn+Biryani+cooked+food",
+    "Egg Biryani": "https://tse1.mm.bing.net/th?q=Egg+Biryani+cooked+food",
+    "Egg Curry": "https://tse1.mm.bing.net/th?q=Egg+Curry+cooked+food",
+    "Egg Fried Rice": "https://tse1.mm.bing.net/th?q=Egg+Fried+Rice+cooked+food",
+    "Chicken Shawarma": "https://tse1.mm.bing.net/th?q=Chicken+Shawarma+cooked+food",
+    "Chicken Burger": "https://images.unsplash.com/photo-1542574271-7f3b92e6c821?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "Chicken Roll": "https://tse1.mm.bing.net/th?q=Chicken+Roll+cooked+food",
+    "Chicken Sandwich": "https://tse1.mm.bing.net/th?q=Chicken+Sandwich+cooked+food",
+    "Chicken Pizza": "https://tse1.mm.bing.net/th?q=Chicken+Pizza+cooked+food",
+    "Chicken Dragon": "https://tse1.mm.bing.net/th?q=Chicken+Dragon+cooked+food",
+    "Garlic Chicken": "https://tse1.mm.bing.net/th?q=Garlic+Chicken+cooked+food",
+    "Chicken Majestic": "https://tse1.mm.bing.net/th?q=Chicken+Majestic+cooked+food",
+    "Mutton Fry": "https://tse1.mm.bing.net/th?q=Mutton+Fry+cooked+food",
+    "Mutton Sukka": "https://tse1.mm.bing.net/th?q=Mutton+Sukka+cooked+food",
+    "Mutton Bone Fry": "https://tse1.mm.bing.net/th?q=Mutton+Bone+Fry+cooked+food",
+    "Fish Apollo": "https://tse1.mm.bing.net/th?q=Fish+Apollo+cooked+food",
+    "Chilli Prawn": "https://tse1.mm.bing.net/th?q=Chilli+Prawn+cooked+food",
+    "Crab Masala": "https://tse1.mm.bing.net/th?q=Crab+Masala+cooked+food",
+    "Masala Omelette": "https://tse1.mm.bing.net/th?q=Masala+Omelette+cooked+food",
+    "Egg Bhurji": "https://tse1.mm.bing.net/th?q=Egg+Bhurji+cooked+food",
+    "Chilli Egg": "https://tse1.mm.bing.net/th?q=Chilli+Egg+cooked+food",
+    "Paneer Butter Masala": "https://tse1.mm.bing.net/th?q=Paneer+Butter+Masala+cooked+food",
+    "Paneer Tikka": "https://tse1.mm.bing.net/th?q=Paneer+Tikka+cooked+food",
+    "Gobi Manchurian": "https://tse1.mm.bing.net/th?q=Gobi+Manchurian+cooked+food",
+    "Gobi 65": "https://tse1.mm.bing.net/th?q=Gobi+65+cooked+food",
+    "French Fries": "https://tse1.mm.bing.net/th?q=French+Fries+cooked+food",
+    "Chilli Fries": "https://tse1.mm.bing.net/th?q=Chilli+Fries+cooked+food",
+    "Veg Noodles": "https://tse1.mm.bing.net/th?q=Veg+Noodles+cooked+food",
+    "Veg Burger": "https://tse1.mm.bing.net/th?q=Veg+Burger+cooked+food",
+    "Sweet Corn Soup": "https://tse1.mm.bing.net/th?q=Sweet+Corn+Soup+cooked+food",
+    "Tomato Soup": "https://tse1.mm.bing.net/th?q=Tomato+Soup+cooked+food",
+    "Gulab Jamun": "https://tse1.mm.bing.net/th?q=Gulab+Jamun+cooked+food",
+    "Double Ka Meetha": "https://tse1.mm.bing.net/th?q=Double+Ka+Meetha+cooked+food",
+    "Mango Lassi": "https://tse1.mm.bing.net/th?q=Mango+Lassi+cooked+food",
+    "Sweet Lassi": "https://tse1.mm.bing.net/th?q=Sweet+Lassi+cooked+food",
+    "Afghani Chicken": "https://tse1.mm.bing.net/th?q=Afghani+Chicken+cooked+food",
+    "Chicken Malai Tikka": "https://tse1.mm.bing.net/th?q=Chicken+Malai+Tikka+cooked+food",
+    "Hyderabadi Chicken": "https://tse1.mm.bing.net/th?q=Hyderabadi+Chicken+cooked+food",
+    "Chicken Kolhapuri": "https://tse1.mm.bing.net/th?q=Chicken+Kolhapuri+cooked+food",
+    "Chicken Sukka": "https://tse1.mm.bing.net/th?q=Chicken+Sukka+cooked+food",
+    "Chicken Liver Fry": "https://tse1.mm.bing.net/th?q=Chicken+Liver+Fry+cooked+food",
+    "Mughlai Chicken": "https://tse1.mm.bing.net/th?q=Mughlai+Chicken+cooked+food",
+    "Kadai Mutton": "https://tse1.mm.bing.net/th?q=Kadai+Mutton+cooked+food",
+    "Mutton Chettinad": "https://tse1.mm.bing.net/th?q=Mutton+Chettinad+cooked+food",
+    "Shahi Mutton": "https://tse1.mm.bing.net/th?q=Shahi+Mutton+cooked+food",
+    "Mutton Liver Fry": "https://tse1.mm.bing.net/th?q=Mutton+Liver+Fry+cooked+food",
+    "Mutton Roast": "https://tse1.mm.bing.net/th?q=Mutton+Roast+cooked+food",
+    "Chilli Fish": "https://tse1.mm.bing.net/th?q=Chilli+Fish+cooked+food",
+    "Garlic Fish": "https://tse1.mm.bing.net/th?q=Garlic+Fish+cooked+food",
+    "Prawn 65": "https://tse1.mm.bing.net/th?q=Prawn+65+cooked+food",
+    "Garlic Prawn": "https://tse1.mm.bing.net/th?q=Garlic+Prawn+cooked+food",
+    "Crab Fry": "https://tse1.mm.bing.net/th?q=Crab+Fry+cooked+food",
+    "Fish 65": "https://tse1.mm.bing.net/th?q=Fish+65+cooked+food",
+    "Pepper Egg": "https://tse1.mm.bing.net/th?q=Pepper+Egg+cooked+food",
+    "Masala Boiled Egg": "https://tse1.mm.bing.net/th?q=Masala+Boiled+Egg+cooked+food",
+    "Chilli Paneer": "https://tse1.mm.bing.net/th?q=Chilli+Paneer+cooked+food",
+    "Cheese Fries": "https://tse1.mm.bing.net/th?q=Cheese+Fries+cooked+food",
+    "Paneer Roll": "https://tse1.mm.bing.net/th?q=Paneer+Roll+cooked+food",
+    "Veg Manchurian": "https://tse1.mm.bing.net/th?q=Veg+Manchurian+cooked+food",
+    "Veg Momos": "https://tse1.mm.bing.net/th?q=Veg+Momos+cooked+food",
+    "Chicken Momos": "https://tse1.mm.bing.net/th?q=Chicken+Momos+cooked+food",
+    "Paneer Curry Meal": "https://tse1.mm.bing.net/th?q=Paneer+Curry+Meal+cooked+food",
+    "Chicken Biryani Meal": "https://tse1.mm.bing.net/th?q=Chicken+Biryani+Meal+cooked+food",
+    "Mutton Biryani Meal": "https://tse1.mm.bing.net/th?q=Mutton+Biryani+Meal+cooked+food",
+    "Fish Curry Meal": "https://tse1.mm.bing.net/th?q=Fish+Curry+Meal+cooked+food",
+    "Prawn Curry Meal": "https://tse1.mm.bing.net/th?q=Prawn+Curry+Meal+cooked+food",
+    "Hot and Sour Soup": "https://tse1.mm.bing.net/th?q=Hot+and+Sour+Soup+cooked+food",
+    "Manchow Soup": "https://tse1.mm.bing.net/th?q=Manchow+Soup+cooked+food",
+    "Carrot Halwa": "https://tse1.mm.bing.net/th?q=Carrot+Halwa+cooked+food",
+    "Vanilla Ice Cream": "https://tse1.mm.bing.net/th?q=Vanilla+Ice+Cream+cooked+food",
+    "Cold Coffee": "https://tse1.mm.bing.net/th?q=Cold+Coffee+cooked+food",
+    "Chocolate Milkshake": "https://tse1.mm.bing.net/th?q=Chocolate+Milkshake+cooked+food",
+    "Fresh Pineapple Juice": "https://tse1.mm.bing.net/th?q=Fresh+Pineapple+Juice+cooked+food",
+    "Fresh Watermelon Juice": "https://tse1.mm.bing.net/th?q=Fresh+Watermelon+Juice+cooked+food",
+    "Chicken Soup": "https://tse1.mm.bing.net/th?q=Chicken+Soup+cooked+food",
+    "Mutton Soup": "https://tse1.mm.bing.net/th?q=Mutton+Soup+cooked+food"
+  };
+
+  const DISH_PHOTOS_BY_ID = {
+    "ch-biryani": "https://b.zmtcdn.com/data/pictures/1/19214961/9efcc0b0e84aa0c9fe4abb63c05006e8.jpg",
+    "ch-friedrice": "https://ordernow.lk/uploads/chicken-fried-rice-low-res-2_png_20_1681877022.jpg",
+    "ch-noodles": "https://images.deliveryhero.io/image/fd-pk/products/10847959.jpg?width=900",
+    "ch-65": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-tikka": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-tandoori": "https://d3gw4aml0lneeh.cloudfront.net/assets/locations/6567/4tHqywVKLI9p.jpg",
+    "ch-kebab": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-curry": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-masala": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-butter": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-chilli": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-manchurian": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-lollipop": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-wings": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-555": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-chettinad": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-korma": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-kadai": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-pepper": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "mt-biryani": "https://b.zmtcdn.com/data/pictures/chains/6/19711646/013fa46efc8165756466bd097243ff00.jpg?crop=960%3A500%3B%2A%2C%2A&fit=around%7C960%3A500",
+    "mt-curry": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-masala": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-kebab": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "mt-chops": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "mt-roganjosh": "https://www.chefdehome.com/images/recipes/rogan-josh.jpg",
+    "mt-paya": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-keema": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-brainfry": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "sf-fishfry": "https://b.zmtcdn.com/data/pictures/chains/5/3545/4dc15fdb5f5ea5fc79fa95b9f8649706.jpg",
+    "sf-fishcurry": "https://images.unsplash.com/photo-1725393325387-07f0d4951528?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sf-fishtikka": "https://b.zmtcdn.com/data/pictures/chains/5/3545/4dc15fdb5f5ea5fc79fa95b9f8649706.jpg",
+    "sf-fishbiryani": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sf-prawnfry": "https://www.whiskaffair.com/wp-content/uploads/2023/02/Shrimp-Masala-2-3.jpg",
+    "sf-prawncurry": "https://www.whiskaffair.com/wp-content/uploads/2023/02/Shrimp-Masala-2-3.jpg",
+    "sf-prawnbiryani": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "eg-biryani": "https://akash.net.np/uploads/restaurant/food-items-biryani-egg-biryani.jpeg",
+    "eg-curry": "https://feeds.abplive.com/onecms/images/uploaded-images/2024/12/13/ebb15e6fabab032e8b5520dee0cb0c0317340902126221090_original.png?height=675&impolicy=abp_cdn&imwidth=1200",
+    "eg-friedrice": "https://christieathome.com/wp-content/uploads/2021/07/Egg-Fried-Rice-5.jpg",
+    "ff-shawarma": "https://en.rezepteleckere.com/_next/image?q=75&url=%2Fimages%2Fchicken-shawarma-wrap.jpg&w=1600",
+    "ff-burger": "https://getdaytoday.com/public/uploads/all/lISK589sOJBY7Ap5kxsb1lbSY3A7AQLP2izmZJaq.jpg",
+    "ff-roll": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/18/fb0bfd37-cbe8-4f0d-b6c1-f091ec868401_1065520.jpg",
+    "ff-sandwich": "https://kitchen.sayidaty.net/uploads/small/9d/9d2538ae3adc95f6b1c75e0fce54df17_w750_h750.jpg",
+    "ff-pizza": "https://static.webteb.net/images/content/ramadanrecipe_recipe_1280_4497b6e1375-90b6-4e78-b110-878ce1f0b87b.jpg",
+    "ch-dragon": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-garlic": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-majestic": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "mt-fry": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-sukka": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-bone": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "sf-fishapollo": "https://b.zmtcdn.com/data/pictures/chains/5/3545/4dc15fdb5f5ea5fc79fa95b9f8649706.jpg",
+    "sf-chilliprawn": "https://www.whiskaffair.com/wp-content/uploads/2023/02/Shrimp-Masala-2-3.jpg",
+    "sf-crab": "https://images.unsplash.com/photo-1725393325387-07f0d4951528?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "eg-omelette": "https://feeds.abplive.com/onecms/images/uploaded-images/2024/12/13/ebb15e6fabab032e8b5520dee0cb0c0317340902126221090_original.png?height=675&impolicy=abp_cdn&imwidth=1200",
+    "eg-bhurji": "https://feeds.abplive.com/onecms/images/uploaded-images/2024/12/13/ebb15e6fabab032e8b5520dee0cb0c0317340902126221090_original.png?height=675&impolicy=abp_cdn&imwidth=1200",
+    "eg-chilli": "https://feeds.abplive.com/onecms/images/uploaded-images/2024/12/13/ebb15e6fabab032e8b5520dee0cb0c0317340902126221090_original.png?height=675&impolicy=abp_cdn&imwidth=1200",
+    "vg-paneerbutter": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "vg-paneertikka": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "vg-gobimanch": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "vg-gobifry": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ff-fries": "https://getdaytoday.com/public/uploads/all/lISK589sOJBY7Ap5kxsb1lbSY3A7AQLP2izmZJaq.jpg",
+    "ff-chillifries": "https://getdaytoday.com/public/uploads/all/lISK589sOJBY7Ap5kxsb1lbSY3A7AQLP2izmZJaq.jpg",
+    "ff-vegnoodles": "https://images.deliveryhero.io/image/fd-pk/products/10847959.jpg?width=900",
+    "ff-vegburger": "https://getdaytoday.com/public/uploads/all/lISK589sOJBY7Ap5kxsb1lbSY3A7AQLP2izmZJaq.jpg",
+    "sp-sweetcorn": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sp-tomato": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ds-gulabjamun": "https://gruhapriya.in/cdn/shop/files/whitekova.jpg?v=1754913247",
+    "ds-doubleka": "https://gruhapriya.in/cdn/shop/files/whitekova.jpg?v=1754913247",
+    "bv-mangolassi": "https://images.slurrp.com/prodarticles/cv5tb37uw5u.webp?height=900&impolicy=slurrp-20210601&q=75&width=1200",
+    "bv-sweetlassi": "https://images.slurrp.com/prodarticles/cv5tb37uw5u.webp?height=900&impolicy=slurrp-20210601&q=75&width=1200",
+    "sp-chicken": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sp-mutton": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ml-chicken": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ml-veg": "https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ml-mutton": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "ds-bobbatlu": "https://desify.in/cdn/shop/products/bobbatlu_bakshalu_02cefe51-dc66-4213-a176-04a05adb4a1c.jpg?v=1751347016&width=1200",
+    "ds-payasam": "https://www.neetapatel.com.au/wp-content/uploads/2024/12/semiya-payasam-recipe-980x980.jpg",
+    "ds-kova": "https://gruhapriya.in/cdn/shop/files/whitekova.jpg?v=1754913247",
+    "bv-coffee": "https://www.cookwithmanali.com/wp-content/uploads/2022/03/South-Indian-Filter-Coffee.jpg",
+    "bv-majjiga": "https://images.slurrp.com/prodarticles/cv5tb37uw5u.webp?height=900&impolicy=slurrp-20210601&q=75&width=1200",
+    "bv-limesoda": "https://www.foodie.com/img/gallery/the-salty-sweet-4-ingredient-soda-to-keep-you-hydrated-this-diwali/nimbu-sodas-harmonic-flavors-1729260740.jpg",
+    "ch-afghani": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-malai": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-hyderabadi": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-kolhapuri": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-sukka": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ch-liver": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ch-mughlai": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "mt-bonefry": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-kadai": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-chettinad": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-shahi": "https://www.chefdehome.com/images/recipes/rogan-josh.jpg",
+    "mt-liver": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "mt-roast": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "sf-chillifish": "https://b.zmtcdn.com/data/pictures/chains/5/3545/4dc15fdb5f5ea5fc79fa95b9f8649706.jpg",
+    "sf-garlicfish": "https://b.zmtcdn.com/data/pictures/chains/5/3545/4dc15fdb5f5ea5fc79fa95b9f8649706.jpg",
+    "sf-prawn65": "https://www.whiskaffair.com/wp-content/uploads/2023/02/Shrimp-Masala-2-3.jpg",
+    "sf-garlicprawn": "https://www.whiskaffair.com/wp-content/uploads/2023/02/Shrimp-Masala-2-3.jpg",
+    "sf-crabmasala": "https://images.unsplash.com/photo-1725393325387-07f0d4951528?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sf-crabfry": "https://images.unsplash.com/photo-1725393325387-07f0d4951528?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sf-fish65": "https://b.zmtcdn.com/data/pictures/chains/5/3545/4dc15fdb5f5ea5fc79fa95b9f8649706.jpg",
+    "eg-pepper": "https://feeds.abplive.com/onecms/images/uploaded-images/2024/12/13/ebb15e6fabab032e8b5520dee0cb0c0317340902126221090_original.png?height=675&impolicy=abp_cdn&imwidth=1200",
+    "eg-masala-boiled": "https://feeds.abplive.com/onecms/images/uploaded-images/2024/12/13/ebb15e6fabab032e8b5520dee0cb0c0317340902126221090_original.png?height=675&impolicy=abp_cdn&imwidth=1200",
+    "ff-gobi65": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ff-gobimanchurian": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ff-chillipaneer": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ff-paneertikka": "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ff-cheesefries": "https://getdaytoday.com/public/uploads/all/lISK589sOJBY7Ap5kxsb1lbSY3A7AQLP2izmZJaq.jpg",
+    "ff-paneerroll": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/18/fb0bfd37-cbe8-4f0d-b6c1-f091ec868401_1065520.jpg",
+    "ff-vegmanchurian": "https://b.zmtcdn.com/data/pictures/7/18034397/bcd19d3e09c7b0b8e676ac651539a41a.jpg?crop=750%3A500%3B%2A%2C%2A&fit=around%7C750%3A500",
+    "ff-momos": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/18/fb0bfd37-cbe8-4f0d-b6c1-f091ec868401_1065520.jpg",
+    "ff-chickenmomos": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/18/fb0bfd37-cbe8-4f0d-b6c1-f091ec868401_1065520.jpg",
+    "ml-paneer": "https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ml-chickenbiryani": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ml-muttonbiryani": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "ml-fish": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "ml-prawn": "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg",
+    "sp-hotandsour": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "sp-manchow": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&q=80&w=1000&auto=format&fit=crop",
+    "ds-carrothalwa": "https://gruhapriya.in/cdn/shop/files/whitekova.jpg?v=1754913247",
+    "ds-vanilla": "https://gruhapriya.in/cdn/shop/files/whitekova.jpg?v=1754913247",
+    "bv-coldcoffee": "https://www.cookwithmanali.com/wp-content/uploads/2022/03/South-Indian-Filter-Coffee.jpg",
+    "bv-chocolatemilkshake": "https://images.slurrp.com/prodarticles/cv5tb37uw5u.webp?height=900&impolicy=slurrp-20210601&q=75&width=1200",
+    "bv-pineapplejuice": "https://images.slurrp.com/prodarticles/cv5tb37uw5u.webp?height=900&impolicy=slurrp-20210601&q=75&width=1200",
+    "bv-watermelonjuice": "https://images.slurrp.com/prodarticles/cv5tb37uw5u.webp?height=900&impolicy=slurrp-20210601&q=75&width=1200"
+  };
+
+  const CATEGORY_PHOTOS = {
+    "Chicken": DISH_PHOTOS_BY_ID["ch-curry"],
+    "Mutton": DISH_PHOTOS_BY_ID["mt-curry"],
+    "Seafood": DISH_PHOTOS_BY_ID["sf-fishfry"],
+    "Egg": DISH_PHOTOS_BY_ID["eg-curry"],
+    "Fast Food": DISH_PHOTOS_BY_ID["ff-burger"],
+    "Soups": DISH_PHOTOS_BY_ID["sp-sweetcorn"],
+    "Desserts": DISH_PHOTOS_BY_ID["ds-kova"],
+    "Beverages": DISH_PHOTOS_BY_ID["bv-coffee"],
+    "Meals": DISH_PHOTOS_BY_ID["ml-veg"],
+    "Breakfast": DISH_PHOTOS_BY_NAME["Idli Sambar"]
+  };
+
+  function pickPhoto(item) {
+    const name = String(item.name || "Food").trim();
+    return DISH_PHOTOS_BY_NAME[name] || `https://tse1.mm.bing.net/th?q=${encodeURIComponent(name + " cooked food")}`;
+  }
+
+  function safeText(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderItems() {
+    const grid = document.getElementById("itemGrid");
+    const items = Store.getItems().filter(i => activeFilter === "All" || i.category === activeFilter);
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No items today. Add one from the Manage page.</div>`;
+      return;
+    }
+    if (!items.some(i => i.available !== false)) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No items today — everything in this category is sold out. Check back soon.</div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map(item => {
+      const soldOut = item.available === false;
+      const name = String(item.name || "Food").trim();
+      const safeName = safeText(name);
+      const photoSrc = pickPhoto(item);
+      const bing2 = `https://tse2.mm.bing.net/th?q=${encodeURIComponent(name + " cooked food")}`;
+      const bing3 = `https://tse3.mm.bing.net/th?q=${encodeURIComponent(name + " dish")}`;
+      const artHtml = `<img src="${photoSrc}" alt="${safeName} cooked food" loading="eager" referrerpolicy="no-referrer" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="if(!this.dataset.f2){this.dataset.f2='1';this.src='${bing2}';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='${bing3}';}else{const box=document.createElement('div');box.className='photo-fallback';box.innerHTML='<strong>${safeName}</strong><span>Cooked food photo</span>';this.replaceWith(box);}">`;
+      return `<div class="item-card" style="${soldOut ? "opacity:.55;" : ""}">
+        <div class="item-thumb" style="position:relative;overflow:hidden;">${artHtml}
+          ${soldOut ? `<span style="position:absolute;top:10px;right:10px;background:var(--forest-ink);color:var(--paper);font-family:var(--mono);font-size:.68em;letter-spacing:.05em;padding:4px 10px;border-radius:20px;">SOLD OUT TODAY</span>` : ""}
+        </div>
+        <div class="item-body"><span class="item-cat">${safeText(item.category)}</span><h3>${safeName}</h3><p>${safeText(item.desc)}</p>
+          <div class="item-foot"><span class="price">${formatINR(item.price)} <small>${safeText(item.unit)}</small></span>
+            ${soldOut ? `<span class="hint" style="color:#95493c;">Unavailable</span>` : `<button class="btn btn-forest" data-add="${safeText(item.id)}" style="padding:9px 16px;font-size:.78rem;">Add to order</button>`}
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
+      const item = Store.getItems().find(i => i.id === btn.dataset.add);
+      if (!item) return;
+      Store.addToCart(item.id); showToast(`${item.name} added to your order`); initHeader();
+    }));
+    initTilt(); initScrollReveal();
+  }
+
+  document.getElementById("filterRow").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    document.querySelectorAll("#filterRow .chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+     activeFilter = btn.dataset.filter;
+    renderItems();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderItems();
+    // Render once more after the page/layout is fully ready so All images
+    // are requested immediately without needing a category click.
+    requestAnimationFrame(renderItems);
+  });
+  window.addEventListener("load", () => {
+    document.querySelectorAll("#itemGrid img").forEach(img => {
+      if (!img.complete || img.naturalWidth === 0) img.src = img.src;
+    });
+  });
+</script>
+</body>
+</html>
